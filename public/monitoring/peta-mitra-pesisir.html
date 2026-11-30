@@ -150,7 +150,7 @@ const ORGS = Object.keys(PROFIL);
 const C = {ia:'#004B5C', ib:'#004B5C', adm:'#730A2D', mg:'#2E7D32'};  // IB = teal transparan; mangrove hijau (pengecualian palet: warna semantik data)
 // Warna fungsi kawasan hutan mengikuti peta acuan tim spasial PI (skema penyajian peta kawasan hutan)
 const KH = {KSA:['Kawasan konservasi (KSA/KPA)','#4C0073'], THR:['Taman Hutan Raya','#8400A8'], HL:['Hutan Lindung','#4C7300'],
-  HPT:['Hutan Produksi Terbatas','#FDEED5'], HP:['Hutan Produksi','#FFFF73'], HPK:['Hutan Produksi Konversi','#FFBEE8'],
+  HPT:['Hutan Produksi Terbatas','#AAFF00'], HP:['Hutan Produksi','#FFFF73'], HPK:['Hutan Produksi Konversi','#FFBEE8'],
   APL:['Areal Penggunaan Lain','#FFFFFF'], A:['Air/danau/sungai','#BEE8FF']};
 ['CA','SM','TN','TWA','TB','HSAD','HSAW','CAL','SML','TNL','TWAL'].forEach(k => KH[k] = KH.KSA);  // konservasi selain Tahura satu warna
 const KH_URUT = ['KSA','CA','SM','TN','TWA','TB','HSAD','HSAW','THR','HL','HPT','HP','HPK','APL','A'];
@@ -216,7 +216,7 @@ legend.addTo(map);
 const hutanLayer = L.geoJSON(HUTAN, {
   // APL putih diberi garis abu-abu agar terlihat; poligon konteks (ctx) bergaris putus-putus dan lebih transparan
   style: f => { const c = KH[f.properties.kode]?.[1] || '#999', ctx = f.properties.ctx;
-    return {color: f.properties.kode === 'APL' || c === '#FDEED5' ? '#9E9E9E' : c, weight: ctx ? .5 : .8, dashArray: ctx ? '3 3' : null, fillColor: c, fillOpacity: ctx ? .45 : .7}; },
+    return {color: f.properties.kode === 'APL' ? '#9E9E9E' : c, weight: ctx ? .5 : .8, dashArray: ctx ? '3 3' : null, fillColor: c, fillOpacity: ctx ? .45 : .7}; },
   onEachFeature: (f, l) => { const p = f.properties; l.bindPopup(`<b>${esc(p.ket)}</b> (${esc(p.kode)})<br>${p.ctx ? `Sekitar lokasi ${esc(p.org)}<br><i>Konteks di luar desa program, tidak dihitung</i>` : `Desa ${esc(p.desa)} · ${esc(p.org)}<br>${fmt1(p.luas_ha)} ha`}` + (p.sk && p.sk !== '-' ? `<br><small>SK ${esc(p.sk)}</small>` : '')); }
 }).addTo(map);
 hutanLayer.bringToBack();
