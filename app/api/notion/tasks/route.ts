@@ -424,6 +424,14 @@ function getProgress(
   return null;
 }
 
+function subtaskProgress(
+  info: SubtaskInfo | undefined
+): number | null {
+  return info && info.total > 0
+    ? (info.done / info.total) * 100
+    : null;
+}
+
 function getSubtaskCount(
   properties: UnknownRecord
 ): number {
@@ -496,11 +504,22 @@ function getLastEditedTime(
     : null;
 }
 
-async function getSubtaskPeopleByTask(
+type SubtaskInfo = {
+  people: string[];
+  done: number;
+  total: number;
+};
+
+/*
+ * Progres dihitung langsung dari centang "Done?" di Subtasks,
+ * supaya tidak bergantung pada pengaturan Calculate rollup "% Progress" di Notion.
+ */
+async function getSubtaskInfoByTask(
   notion: Client,
   subtasksDataSourceId: string
-): Promise<Map<string, string[]>> {
+): Promise<Map<string, SubtaskInfo>> {
   const peopleByTask = new Map<string, Set<string>>();
+  const countsByTask = new Map<string, { done: number; total: number }>();
 
   let cursor: string | undefined = undefined;
 
@@ -527,6 +546,22 @@ async function getSubtaskPeopleByTask(
       );
 
       const assignedPeople = getPeople(properties);
+
+      const doneProperty = properties["Done?"];
+      const isDone =
+        isRecord(doneProperty) &&
+        doneProperty["checkbox"] === true;
+
+      for (const parentTaskId of parentTaskIds) {
+        const counts =
+          countsByTask.get(parentTaskId) ??
+          { done: 0, total: 0 };
+
+        counts.total += 1;
+        if (isDone) counts.done += 1;
+
+        countsByTask.set(parentTaskId, counts);
+      }
 
       if (
         parentTaskIds.length === 0 ||
@@ -555,10 +590,13 @@ async function getSubtaskPeopleByTask(
     cursor = response.next_cursor;
   }
 
-  const result = new Map<string, string[]>();
+  const result = new Map<string, SubtaskInfo>();
 
-  for (const [taskId, people] of peopleByTask) {
-    result.set(taskId, Array.from(people));
+  for (const [taskId, counts] of countsByTask) {
+    result.set(taskId, {
+      people: Array.from(peopleByTask.get(taskId) ?? []),
+      ...counts,
+    });
   }
 
   return result;
@@ -620,8 +658,8 @@ export async function GET(): Promise<Response> {
         auth: token,
       });
 
-const subtaskPeopleByTask =
-  await getSubtaskPeopleByTask(
+const subtaskInfoByTask =
+  await getSubtaskInfoByTask(
     notion,
     subtasksDataSourceId
   );
@@ -750,7 +788,7 @@ const subtaskPeopleByTask =
 
           assignedTo,
           subtaskAssignedTo:
-  subtaskPeopleByTask.get(item.id) ?? [],
+  subtaskInfoByTask.get(item.id)?.people ?? [],
   
           status:
             getStatus(
@@ -758,6 +796,9 @@ const subtaskPeopleByTask =
             ),
 
           progress:
+            subtaskProgress(
+              subtaskInfoByTask.get(item.id)
+            ) ??
             getProgress(
               queryProperties
             ),
