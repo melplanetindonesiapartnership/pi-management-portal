@@ -35,8 +35,8 @@ const monitoringTools: MonitoringTool[] = [
     status: "Indikatif",
     title: "Peta Mitra Pesisir ORCA Program 2027–2029",
     description:
-      "Zona tangkap tradisional (Jalur I), batas desa, dan mangrove di lokasi KUL, YCMM, Bantaya, JAPESDA, dan BICARA, dengan profil dan strategi Model Inti tiap mitra.",
-    sources: ["BIG", "Global Mangrove Watch", "5 mitra"],
+      "Zona tangkap tradisional (Jalur I), batas desa, dan mangrove di lokasi KUL, YCMM, Bantaya, JAPESDA, BICARA, dan Mitra Bentala, dengan profil dan strategi Model Inti tiap mitra.",
+    sources: ["BIG", "Global Mangrove Watch", "6 mitra"],
     image: "/monitoring/thumbs/peta-mitra-pesisir.png",
   },
   {
