@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* public/ berisi peta HTML statis berukuran MB (JSON satu baris) tanpa kelas Tailwind; memindainya membuat build Vercel timeout */
+@source not "../public";
 
 /* PI brand palette (pi-brand-guardian): Off-White background, black text. */
 :root {
