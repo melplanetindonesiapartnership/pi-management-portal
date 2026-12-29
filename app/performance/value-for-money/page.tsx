@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PerformanceTabs from "../../components/PerformanceTabs";
 import TopNav from "../../components/TopNav";
 import { VFM_URL } from "../../lib/links";
 
@@ -13,6 +14,7 @@ export default function ValueForMoneyPage() {
   return (
     <main className="flex h-screen flex-col bg-[#F7F0EC] text-[#004B5C]">
       <TopNav />
+      <PerformanceTabs active="/performance/value-for-money" />
 
       <iframe
         src={VFM_URL}

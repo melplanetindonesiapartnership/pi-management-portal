@@ -6,3 +6,7 @@ export const EVENT_OPERATIONS_URL =
 // Value for Money Mitra YPI Apps Script (/exec, restricted to planetindonesia.org) dari Sheet data asli.
 export const VFM_URL =
   "https://script.google.com/a/macros/planetindonesia.org/s/AKfycbwVBInwrHJ-SSKFBFSBwSJwk1lFVOdA1ZVRdduv44Kw0lIBPl7JmVSXpA0eRh-DHqg_aQ/exec";
+
+// Performa Mitra YPI Apps Script (/exec, restricted to planetindonesia.org) dari master capaian mitra.
+export const PARTNER_PERFORMANCE_URL =
+  "https://script.google.com/a/macros/planetindonesia.org/s/AKfycbw-UDzBvXsxwtdrQWyy3UodvrI99ficCwJ_m-EZKy2isjisZnuFlD32r5Ib4UtKjTPy/exec";

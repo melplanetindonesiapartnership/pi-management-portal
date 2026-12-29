@@ -239,7 +239,7 @@ export default function TopNav() {
   }
 
   /*
-   * Performance (satu tool untuk saat ini: Value for Money Mitra YPI)
+   * Performance (dibuka di Value for Money; Performa Mitra lewat tab PerformanceTabs)
    */
   function goToPerformance() {
     setActiveSection("performance");
