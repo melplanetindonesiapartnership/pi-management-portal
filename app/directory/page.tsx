@@ -26,6 +26,9 @@ const PARTNER_ORDER = [
   "Pionir",
   "Fala Lamo",
   "YCMM",
+  "GoB",
+  "KUL",
+  "BENTALA",
 ];
 
 function isReport(item: DirectoryItem) {
