@@ -1,7 +1,18 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import TopNav from "../components/TopNav";
+import {
+  Chevron,
+  EmptyState,
+  FilterSelect,
+  Icon,
+  ListSkeleton,
+  Metric,
+  asOption,
+  focusRing,
+  listStyle,
+} from "../components/ui";
 
 type DirectoryItem = {
   document_id: string;
@@ -143,7 +154,7 @@ export default function DirectoryPage() {
         if (!response.ok || !result.ok) {
           throw new Error(
             result?.error ||
-              "Gagal mengambil data Directory."
+              "Unable to load the Directory."
           );
         }
 
@@ -158,7 +169,7 @@ export default function DirectoryPage() {
         setError(
           err instanceof Error
             ? err.message
-            : "Gagal mengambil data Directory."
+            : "Unable to load the Directory."
         );
       } finally {
         setLoading(false);
@@ -166,30 +177,6 @@ export default function DirectoryPage() {
     }
 
     loadDirectory();
-  }, []);
-
-  // ----------------------------------------
-  // ESC TO CLOSE MODAL
-  // ----------------------------------------
-
-  useEffect(() => {
-    function handleEscape(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        setPreviewItem(null);
-      }
-    }
-
-    window.addEventListener(
-      "keydown",
-      handleEscape
-    );
-
-    return () => {
-      window.removeEventListener(
-        "keydown",
-        handleEscape
-      );
-    };
   }, []);
 
   // ----------------------------------------
@@ -358,791 +345,331 @@ export default function DirectoryPage() {
     setYearFilter("All");
   }
 
+  const metric = (value: number) => (loading || error ? "—" : String(value));
+
   // ----------------------------------------
   // RENDER
   // ----------------------------------------
 
   return (
-    <main className="min-h-screen bg-[#F7F0EC] text-[#004B5C]">
+    <main className="min-h-screen bg-[#F7F0EC] text-base text-black">
       <TopNav />
 
-      {/* ==================================================
-          HEADER
-      ================================================== */}
-      <header className="pi-pattern-band border-b border-[#004B5C]/10 bg-[#004B5C] text-white">
-        <div className="mx-auto max-w-7xl px-6 py-10 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/60">
-            Planet Indonesia
-          </p>
-
-          <h1 className="mt-2 text-4xl font-semibold tracking-tight">
+      <header className="pi-pattern-band bg-[#004B5C] text-white">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 sm:px-6 md:flex-row md:items-end md:justify-between lg:px-8">
+          <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">
             Partnership Directory
           </h1>
-
-          <p className="mt-3 max-w-2xl text-sm leading-6 text-white/70">
-            Partnership documents, reports, logframes,
-            databases, and dashboards.
+          <p className="text-sm text-white/80">
+            Proposals, logframes, reports, and data for each partner
           </p>
-
-          {/* SUMMARY */}
-          <div className="mt-6 flex flex-wrap gap-3">
-
-            {/* PARTNERS */}
-            <div className="rounded-2xl border border-white/10 bg-white/10 px-4 py-3">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-white/50">
-                Partners
-              </p>
-
-              <p className="mt-1 text-2xl font-semibold">
-                {totalPartners}
-              </p>
-            </div>
-
-            {/* PROPOSALS */}
-            <div className="rounded-2xl border border-white/10 bg-white/10 px-4 py-3">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-white/50">
-                Proposals
-              </p>
-
-              <p className="mt-1 text-2xl font-semibold">
-                {totalProposals}
-              </p>
-            </div>
-
-            {/* LOGFRAMES */}
-            <div className="rounded-2xl border border-white/10 bg-white/10 px-4 py-3">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-white/50">
-                Logframes
-              </p>
-
-              <p className="mt-1 text-2xl font-semibold">
-                {totalLogframes}
-              </p>
-            </div>
-
-            {/* REPORTS */}
-            <div className="rounded-2xl border border-white/10 bg-white/10 px-4 py-3">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-white/50">
-                Reports
-              </p>
-
-              <p className="mt-1 text-2xl font-semibold">
-                {totalReports}
-              </p>
-            </div>
-          </div>
         </div>
       </header>
 
-      {/* ==================================================
-          CONTENT
-      ================================================== */}
-      <section className="mx-auto max-w-6xl px-6 py-8 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-[#004B5C]/15 bg-[#004B5C]/15 lg:grid-cols-4">
+          <Metric label="Partners" value={metric(totalPartners)} />
+          <Metric label="Proposals" value={metric(totalProposals)} />
+          <Metric label="Logframes" value={metric(totalLogframes)} />
+          <Metric label="Reports" value={metric(totalReports)} />
+        </dl>
 
-        {/* ==================================================
-            SEARCH + FILTERS
-        ================================================== */}
-        <div className="mb-6 rounded-3xl border border-[#004B5C]/10 bg-white p-4 shadow-sm">
-          <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_0.8fr]">
-
-            {/* SEARCH */}
-            <input
-              type="text"
-              value={search}
-              onChange={(e) =>
-                setSearch(e.target.value)
-              }
-              placeholder="Search partner or document..."
-              className="h-11 w-full rounded-xl border border-[#004B5C]/15 bg-[#F7F0EC]/50 px-4 text-sm outline-none transition focus:border-[#004B5C]/40"
+        <div className="mt-6 flex flex-wrap items-center gap-2">
+          <div className="relative min-w-0 flex-1 basis-64">
+            <Icon
+              name="search"
+              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-black/60"
             />
-
-            {/* PARTNER */}
-            <select
-              value={partnerFilter}
-              onChange={(e) =>
-                setPartnerFilter(
-                  e.target.value
-                )
-              }
-              className="h-11 w-full rounded-xl border border-[#004B5C]/15 bg-white px-4 text-sm outline-none focus:border-[#004B5C]/40"
-            >
-              <option value="All">
-                All partners
-              </option>
-
-              {partners.map((partner) => (
-                <option
-                  key={partner}
-                  value={partner}
-                >
-                  {partner}
-                </option>
-              ))}
-            </select>
-
-            {/* FUNDER */}
-            <select
-              value={funderFilter}
-              onChange={(e) =>
-                setFunderFilter(
-                  e.target.value
-                )
-              }
-              className="h-11 w-full rounded-xl border border-[#004B5C]/15 bg-white px-4 text-sm outline-none focus:border-[#004B5C]/40"
-            >
-              <option value="All">
-                All funders
-              </option>
-
-              {funders.map((funder) => (
-                <option
-                  key={funder}
-                  value={funder}
-                >
-                  {funder}
-                </option>
-              ))}
-            </select>
-
-            {/* YEAR */}
-            <select
-              value={yearFilter}
-              onChange={(e) =>
-                setYearFilter(
-                  e.target.value
-                )
-              }
-              className="h-11 w-full rounded-xl border border-[#004B5C]/15 bg-white px-4 text-sm outline-none focus:border-[#004B5C]/40"
-            >
-              <option value="All">
-                All years
-              </option>
-
-              {years.map((year) => (
-                <option
-                  key={year}
-                  value={year}
-                >
-                  {year}
-                </option>
-              ))}
-            </select>
+            <input
+              type="search"
+              aria-label="Search partners or documents"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="Search partners or documents…"
+              className={`w-full rounded-md border border-[#004B5C]/20 bg-white py-2 pl-10 pr-3 text-base placeholder:text-black/60 sm:text-sm ${focusRing}`}
+            />
           </div>
-
-          <div className="mt-3 flex items-center justify-between gap-3">
-            <p className="text-xs text-[#004B5C]/50">
-              {hasFilters
-                ? `${filteredItems.length} resources found`
-                : `${totalPartners} partners in Directory`}
-            </p>
-
-            {hasFilters && (
-              <button
-                type="button"
-                onClick={clearFilters}
-                className="text-xs font-semibold text-[#004B5C] hover:underline"
-              >
-                Clear filters
-              </button>
-            )}
-          </div>
+          <FilterSelect
+            label="Partner"
+            value={partnerFilter}
+            onChange={setPartnerFilter}
+            options={[
+              { value: "All", label: "All partners" },
+              ...partners.map(asOption),
+            ]}
+          />
+          <FilterSelect
+            label="Funder"
+            value={funderFilter}
+            onChange={setFunderFilter}
+            options={[
+              { value: "All", label: "All funders" },
+              ...funders.map(asOption),
+            ]}
+          />
+          <FilterSelect
+            label="Year"
+            value={yearFilter}
+            onChange={setYearFilter}
+            options={[
+              { value: "All", label: "All years" },
+              ...years.map(asOption),
+            ]}
+          />
+          {hasFilters ? (
+            <button
+              type="button"
+              onClick={clearFilters}
+              className={`rounded-md px-2 py-2 text-sm font-medium text-[#730A2D] hover:underline ${focusRing}`}
+            >
+              Reset filters
+            </button>
+          ) : null}
         </div>
 
-        {/* ==================================================
-            LOADING
-        ================================================== */}
-        {loading && (
-          <div className="rounded-3xl border border-[#004B5C]/10 bg-white px-6 py-12 text-center text-sm text-[#004B5C]/55 shadow-sm">
-            Loading Directory...
+        <p className="mb-3 mt-4 text-sm text-black/65" aria-live="polite">
+          {loading || error
+            ? ""
+            : hasFilters
+            ? count(filteredItems.length, "document")
+            : `${count(items.length, "document")} from ${count(totalPartners, "partner")}`}
+        </p>
+
+        {loading ? (
+          <ListSkeleton />
+        ) : error ? (
+          <div
+            role="alert"
+            className="rounded-lg border border-[#730A2D]/30 bg-white p-4"
+          >
+            <p className="font-medium text-[#730A2D]">
+              Unable to load the Directory
+            </p>
+            <p className="mt-1 text-sm text-black/65">
+              {error} Reload the page to try again.
+            </p>
           </div>
-        )}
+        ) : hasFilters ? (
+          filteredItems.length === 0 ? (
+            <EmptyState>No documents match these filters.</EmptyState>
+          ) : (
+            <ul className={listStyle}>
+              {filteredItems.map((item) => (
+                <DocumentRow
+                  key={item.document_id}
+                  item={item}
+                  showPartner
+                  onPreview={setPreviewItem}
+                />
+              ))}
+            </ul>
+          )
+        ) : (
+          <div className={listStyle}>
+            {partners.map((partner) => {
+              const documents = groupedPartners[partner];
+              const expanded = expandedPartner === partner;
+              const partnerFunders = Array.from(
+                new Set(documents.map((item) => item.funder).filter(Boolean))
+              );
 
-        {/* ==================================================
-            ERROR
-        ================================================== */}
-        {!loading && error && (
-          <div className="rounded-3xl border border-[#730A2D]/20 bg-[#730A2D]/5 px-6 py-6 text-sm text-[#730A2D]">
-            {error}
-          </div>
-        )}
-
-        {/* ==================================================
-            FILTER MODE
-            FILTER AKTIF → LANGSUNG KE FILE
-        ================================================== */}
-        {!loading &&
-          !error &&
-          hasFilters && (
-            <>
-              {filteredItems.length === 0 ? (
-                <div className="rounded-3xl border border-[#004B5C]/10 bg-white px-6 py-12 text-center text-sm text-[#004B5C]/55 shadow-sm">
-                  No matching resources found.
-                </div>
-              ) : (
-                <div className="overflow-hidden rounded-3xl border border-[#004B5C]/10 bg-white shadow-sm">
-
-                  {/* FILTERED HEADER */}
-                  <div className="border-b border-[#004B5C]/10 bg-[#F7F0EC]/50 px-6 py-4">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#004B5C]/40">
-                      Filtered resources
-                    </p>
-
-                    <p className="mt-1 text-sm font-medium">
-                      {filteredItems.length} matching resources
-                    </p>
-                  </div>
-
-                  {/* FILE LIST */}
-                  <div className="divide-y divide-[#004B5C]/8">
-                    {filteredItems.map(
-                      (item) => {
-                        const year =
-                          formatYear(
-                            item.year
-                          );
-
-                        return (
-                          <div
-                            key={
-                              item.document_id
-                            }
-                            className="px-6 py-5 transition hover:bg-[#F7F0EC]/30"
-                          >
-                            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-
-                              <div className="min-w-0">
-                                <div className="flex flex-wrap gap-2">
-
-                                  <span className="rounded-full bg-[#004B5C]/8 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.08em]">
-                                    {item.document_type ||
-                                      "Resource"}
-                                  </span>
-
-                                  {item.reporting_period && (
-                                    <span className="rounded-full bg-[#FFB432]/20 px-2.5 py-1 text-[10px] font-semibold">
-                                      {
-                                        item.reporting_period
-                                      }
-                                    </span>
-                                  )}
-
-                                  {year && (
-                                    <span className="rounded-full border border-[#004B5C]/10 px-2.5 py-1 text-[10px] font-semibold text-[#004B5C]/60">
-                                      {year}
-                                    </span>
-                                  )}
-                                </div>
-
-                                <h2 className="mt-3 text-base font-semibold leading-6">
-                                  {item.description ||
-                                    "Untitled resource"}
-                                </h2>
-
-                                <div className="mt-2 flex flex-wrap gap-x-2 gap-y-1 text-xs text-[#004B5C]/50">
-
-                                  <span className="font-semibold text-[#004B5C]/70">
-                                    {item.partner}
-                                  </span>
-
-                                  {item.grant_type && (
-                                    <>
-                                      <span>
-                                        ·
-                                      </span>
-
-                                      <span>
-                                        {
-                                          item.grant_type
-                                        }
-                                      </span>
-                                    </>
-                                  )}
-
-                                  {item.funder && (
-                                    <>
-                                      <span>
-                                        ·
-                                      </span>
-
-                                      <span>
-                                        {
-                                          item.funder
-                                        }
-                                      </span>
-                                    </>
-                                  )}
-
-                                  <span>
-                                    ·
-                                  </span>
-
-                                  <span>
-                                    {
-                                      item.document_id
-                                    }
-                                  </span>
-                                </div>
-                              </div>
-
-                              {/* REVIEW */}
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  setPreviewItem(
-                                    item
-                                  )
-                                }
-                                className="inline-flex shrink-0 items-center justify-center rounded-xl bg-[#004B5C] px-4 py-2.5 text-xs font-semibold text-white transition hover:opacity-90"
-                              >
-                                Review ↗
-                              </button>
-                            </div>
-                          </div>
-                        );
-                      }
-                    )}
-                  </div>
-                </div>
-              )}
-            </>
-          )}
-
-        {/* ==================================================
-            NORMAL MODE
-            TANPA FILTER → LIST PER MITRA
-        ================================================== */}
-        {!loading &&
-          !error &&
-          !hasFilters && (
-            <div className="space-y-3">
-
-              {PARTNER_ORDER.filter(
-                (partner) =>
-                  groupedPartners[partner]
-              ).map((partner) => {
-
-                const allResources =
-                  groupedPartners[partner];
-
-                const expanded =
-                  expandedPartner ===
-                  partner;
-
-                const proposalCount =
-                  allResources.filter(
-                    isProposal
-                  ).length;
-
-                const logframeCount =
-                  allResources.filter(
-                    isLogframe
-                  ).length;
-
-                const reportCount =
-                  allResources.filter(
-                    isReport
-                  ).length;
-
-                const fundersForPartner =
-                  Array.from(
-                    new Set(
-                      allResources
-                        .map(
-                          (item) =>
-                            item.funder
-                        )
-                        .filter(Boolean)
-                    )
-                  );
-
-                return (
-                  <section
-                    key={partner}
-                    className="overflow-hidden rounded-3xl border border-[#004B5C]/10 bg-white shadow-sm"
-                  >
-
-                    {/* PARTNER HEADER */}
+              return (
+                <section key={partner}>
+                  <h2>
                     <button
                       type="button"
-                      onClick={() =>
-                        togglePartner(
-                          partner
-                        )
-                      }
-                      className="w-full px-6 py-5 text-left transition hover:bg-[#F7F0EC]/40"
+                      aria-expanded={expanded}
+                      onClick={() => togglePartner(partner)}
+                      className={`group flex w-full items-center gap-4 px-4 py-3 text-left hover:bg-[#F7F0EC]/50 focus-visible:-outline-offset-2 ${focusRing}`}
                     >
-
-                      <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-
-                        {/* LEFT */}
-                        <div className="min-w-0 flex-1">
-
-                          <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#004B5C]/40">
-                            Partner
-                          </p>
-
-                          <h2 className="mt-1 text-xl font-semibold tracking-tight">
+                      <span className="grid min-w-0 flex-1 gap-x-6 gap-y-0.5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-center">
+                        <span>
+                          <span className="block font-semibold text-[#004B5C]">
                             {partner}
-                          </h2>
-
-                          <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-[#004B5C]/50">
-
-                            <span>
-                              {
-                                allResources.length
-                              }{" "}
-                              resources
-                            </span>
-
-                            <span>
-                              ·
-                            </span>
-
-                            <span>
-                              {fundersForPartner.join(
-                                " · "
-                              )}
-                            </span>
-
-                          </div>
-                        </div>
-
-                        {/* COUNTS */}
-                        <div className="flex items-center justify-between gap-5 lg:justify-end">
-
-                          <div className="flex items-center gap-5">
-
-                            {/* PROPOSAL */}
-                            <div className="min-w-[68px] text-center">
-                              <p className="text-2xl font-semibold leading-none">
-                                {
-                                  proposalCount
-                                }
-                              </p>
-
-                              <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.1em] text-[#004B5C]/40">
-                                Proposal
-                              </p>
-                            </div>
-
-                            {/* LOGFRAME */}
-                            <div className="min-w-[68px] text-center">
-                              <p className="text-2xl font-semibold leading-none">
-                                {
-                                  logframeCount
-                                }
-                              </p>
-
-                              <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.1em] text-[#004B5C]/40">
-                                Logframe
-                              </p>
-                            </div>
-
-                            {/* REPORTS */}
-                            <div className="min-w-[68px] text-center">
-                              <p className="text-2xl font-semibold leading-none">
-                                {
-                                  reportCount
-                                }
-                              </p>
-
-                              <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.1em] text-[#004B5C]/40">
-                                Reports
-                              </p>
-                            </div>
-                          </div>
-
-                          {/* ARROW */}
-                          <span
-                            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#004B5C]/10 bg-[#F7F0EC] text-lg transition ${
-                              expanded
-                                ? "rotate-180 bg-[#004B5C] text-white"
-                                : "text-[#004B5C]"
-                            }`}
-                          >
-                            ↓
                           </span>
-
-                        </div>
-                      </div>
+                          <span className="block text-sm text-black/65">
+                            {partnerFunders.join(", ")}
+                          </span>
+                        </span>
+                        <span className="text-sm text-black/65 md:text-right">
+                          <span className="block text-base text-black">
+                            {count(documents.length, "document")}
+                          </span>
+                          {[
+                            count(documents.filter(isProposal).length, "proposal"),
+                            count(documents.filter(isLogframe).length, "logframe"),
+                            count(documents.filter(isReport).length, "report"),
+                          ].join(", ")}
+                        </span>
+                      </span>
+                      <Chevron />
                     </button>
+                  </h2>
 
-                    {/* ==================================================
-                        RESOURCE LIST
-                    ================================================== */}
-                    {expanded && (
-                      <div className="border-t border-[#004B5C]/10 bg-[#F7F0EC]/35">
+                  {expanded ? (
+                    <ul className="divide-y divide-[#004B5C]/10 border-t border-[#004B5C]/10 bg-[#F7F0EC]/50">
+                      {documents.map((item) => (
+                        <DocumentRow
+                          key={item.document_id}
+                          item={item}
+                          onPreview={setPreviewItem}
+                        />
+                      ))}
+                    </ul>
+                  ) : null}
+                </section>
+              );
+            })}
+          </div>
+        )}
+      </div>
 
-                        <div className="divide-y divide-[#004B5C]/8">
+      {previewItem ? (
+        <PreviewDialog
+          item={previewItem}
+          onClose={() => setPreviewItem(null)}
+        />
+      ) : null}
+    </main>
+  );
+}
 
-                          {allResources.map(
-                            (item) => {
+const primaryButton = `inline-flex shrink-0 items-center gap-1 rounded-md bg-[#004B5C] px-3 py-2 text-sm font-medium text-white hover:bg-[#004B5C]/90 ${focusRing}`;
 
-                              const year =
-                                formatYear(
-                                  item.year
-                                );
+const quietButton = `inline-flex shrink-0 items-center gap-1 rounded-md border border-[#004B5C]/30 bg-white px-3 py-2 text-sm font-medium text-[#004B5C] hover:border-[#004B5C] ${focusRing}`;
 
-                              return (
-                                <div
-                                  key={
-                                    item.document_id
-                                  }
-                                  className="px-6 py-5"
-                                >
+function count(value: number, noun: string) {
+  return `${value} ${noun}${value === 1 ? "" : "s"}`;
+}
 
-                                  <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+function documentTitle(item: DirectoryItem) {
+  const type =
+    item.document_type && item.document_type !== "Other"
+      ? item.document_type
+      : item.description || "Untitled document";
 
-                                    {/* INFO */}
-                                    <div className="min-w-0">
+  return [type, item.reporting_period, formatYear(item.year)]
+    .filter(Boolean)
+    .join(", ");
+}
 
-                                      <div className="flex flex-wrap gap-2">
+function DocumentRow({
+  item,
+  showPartner = false,
+  onPreview,
+}: {
+  item: DirectoryItem;
+  showPartner?: boolean;
+  onPreview: (item: DirectoryItem) => void;
+}) {
+  const title = documentTitle(item);
 
-                                        <span className="rounded-full bg-[#004B5C]/8 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.08em]">
-                                          {item.document_type ||
-                                            "Resource"}
-                                        </span>
+  return (
+    <li className="flex items-center justify-between gap-4 px-4 py-3">
+      <div className="min-w-0 [overflow-wrap:anywhere]">
+        <p className="font-medium text-[#004B5C]">{title}</p>
+        <p className="mt-0.5 text-sm text-black/65">
+          {[
+            showPartner ? item.partner : "",
+            item.funder,
+            item.grant_type,
+            item.document_id,
+          ]
+            .filter(Boolean)
+            .join(", ")}
+        </p>
+      </div>
 
-                                        {item.reporting_period && (
-                                          <span className="rounded-full bg-[#FFB432]/20 px-2.5 py-1 text-[10px] font-semibold">
-                                            {
-                                              item.reporting_period
-                                            }
-                                          </span>
-                                        )}
-
-                                        {year && (
-                                          <span className="rounded-full border border-[#004B5C]/10 px-2.5 py-1 text-[10px] font-semibold text-[#004B5C]/60">
-                                            {year}
-                                          </span>
-                                        )}
-
-                                      </div>
-
-                                      <h3 className="mt-3 text-base font-semibold leading-6">
-                                        {item.description ||
-                                          "Untitled resource"}
-                                      </h3>
-
-                                      <div className="mt-2 flex flex-wrap gap-x-2 gap-y-1 text-xs text-[#004B5C]/45">
-
-                                        {item.grant_type && (
-                                          <span>
-                                            {
-                                              item.grant_type
-                                            }
-                                          </span>
-                                        )}
-
-                                        {item.funder && (
-                                          <>
-                                            <span>
-                                              ·
-                                            </span>
-
-                                            <span>
-                                              {
-                                                item.funder
-                                              }
-                                            </span>
-                                          </>
-                                        )}
-
-                                        <span>
-                                          ·
-                                        </span>
-
-                                        <span>
-                                          {
-                                            item.document_id
-                                          }
-                                        </span>
-
-                                      </div>
-                                    </div>
-
-                                    {/* REVIEW */}
-                                    <button
-                                      type="button"
-                                      onClick={() =>
-                                        setPreviewItem(
-                                          item
-                                        )
-                                      }
-                                      className="inline-flex shrink-0 items-center justify-center rounded-xl bg-[#004B5C] px-4 py-2.5 text-xs font-semibold text-white transition hover:opacity-90"
-                                    >
-                                      Review ↗
-                                    </button>
-
-                                  </div>
-                                </div>
-                              );
-                            }
-                          )}
-
-                        </div>
-                      </div>
-                    )}
-                  </section>
-                );
-              })}
-            </div>
-          )}
-      </section>
-
-      {/* ==================================================
-          REVIEW MODAL
-      ================================================== */}
-      {previewItem && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#004B5C]/55 p-4 backdrop-blur-sm"
-          onMouseDown={(event) => {
-            if (
-              event.target ===
-              event.currentTarget
-            ) {
-              setPreviewItem(null);
-            }
-          }}
+      {getPreviewUrl(item.file_url) ? (
+        <button
+          type="button"
+          aria-label={`Preview ${item.partner} ${title}`}
+          onClick={() => onPreview(item)}
+          className={quietButton}
         >
-          <div className="flex h-[92vh] w-full max-w-7xl flex-col overflow-hidden rounded-3xl bg-white shadow-2xl">
+          Preview
+        </button>
+      ) : item.file_url ? (
+        <a
+          href={item.file_url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Open ${item.partner} ${title} in a new tab`}
+          className={quietButton}
+        >
+          Open
+          <Icon name="external" />
+        </a>
+      ) : (
+        <span className="shrink-0 text-sm text-black/65">No link</span>
+      )}
+    </li>
+  );
+}
 
-            {/* MODAL HEADER */}
-            <div className="flex items-start justify-between gap-5 border-b border-[#004B5C]/10 px-6 py-5">
+function PreviewDialog({
+  item,
+  onClose,
+}: {
+  item: DirectoryItem;
+  onClose: () => void;
+}) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
-              <div className="min-w-0">
+  useEffect(() => {
+    dialogRef.current?.showModal();
+  }, []);
 
-                <div className="flex flex-wrap gap-2">
+  return (
+    <dialog
+      ref={dialogRef}
+      aria-labelledby="preview-title"
+      onClose={onClose}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) event.currentTarget.close();
+      }}
+      className="m-auto h-[92dvh] max-h-none w-[calc(100%-2rem)] max-w-7xl overflow-hidden rounded-lg bg-white text-black backdrop:bg-black/60"
+    >
+      <div className="flex h-full flex-col">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#004B5C]/15 px-4 py-3">
+          <div className="min-w-0 [overflow-wrap:anywhere]">
+            <h2
+              id="preview-title"
+              className="text-lg font-semibold text-[#004B5C]"
+            >
+              {item.partner}: {documentTitle(item)}
+            </h2>
+            <p className="text-sm text-black/65">{item.description}</p>
+          </div>
 
-                  <span className="rounded-full bg-[#004B5C]/8 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.08em]">
-                    {previewItem.document_type ||
-                      "Resource"}
-                  </span>
-
-                  {previewItem.reporting_period && (
-                    <span className="rounded-full bg-[#FFB432]/20 px-2.5 py-1 text-[10px] font-semibold">
-                      {
-                        previewItem.reporting_period
-                      }
-                    </span>
-                  )}
-
-                  {formatYear(
-                    previewItem.year
-                  ) && (
-                    <span className="rounded-full border border-[#004B5C]/10 px-2.5 py-1 text-[10px] font-semibold text-[#004B5C]/60">
-                      {formatYear(
-                        previewItem.year
-                      )}
-                    </span>
-                  )}
-
-                </div>
-
-                <h2 className="mt-3 text-xl font-semibold tracking-tight">
-                  {previewItem.description}
-                </h2>
-
-                <p className="mt-1 text-xs text-[#004B5C]/50">
-                  {previewItem.partner}
-                  {" · "}
-                  {previewItem.grant_type}
-                  {" · "}
-                  {previewItem.funder}
-                  {" · "}
-                  {previewItem.document_id}
-                </p>
-              </div>
-
-              {/* CLOSE */}
-              <button
-                type="button"
-                onClick={() =>
-                  setPreviewItem(null)
-                }
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#004B5C]/10 bg-[#F7F0EC] text-lg transition hover:bg-[#004B5C] hover:text-white"
-                aria-label="Close review"
-              >
-                ×
-              </button>
-
-            </div>
-
-            {/* PREVIEW */}
-            <div className="min-h-0 flex-1 bg-[#F7F0EC]">
-
-              {getPreviewUrl(
-                previewItem.file_url
-              ) ? (
-                <iframe
-                  src={getPreviewUrl(
-                    previewItem.file_url
-                  )}
-                  title={
-                    previewItem.description
-                  }
-                  className="h-full w-full border-0"
-                  allowFullScreen
-                />
-              ) : (
-                <div className="flex h-full items-center justify-center px-6 text-center">
-
-                  <div className="max-w-md">
-
-                    <p className="text-sm font-semibold">
-                      Preview unavailable
-                    </p>
-
-                    <p className="mt-2 text-sm leading-6 text-[#004B5C]/55">
-                      This resource does not
-                      provide an embeddable
-                      preview. Open the
-                      original resource to
-                      review it.
-                    </p>
-
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* MODAL FOOTER */}
-            <div className="flex flex-col gap-3 border-t border-[#004B5C]/10 bg-white px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
-
-              <p className="text-xs text-[#004B5C]/45">
-                Preview inside Partnership
-                Directory
-              </p>
-
-              <div className="flex gap-2">
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    setPreviewItem(null)
-                  }
-                  className="rounded-xl border border-[#004B5C]/15 px-4 py-2.5 text-xs font-semibold"
-                >
-                  Close
-                </button>
-
-                <a
-                  href={
-                    previewItem.file_url
-                  }
-                  target="_blank"
-                  rel="noreferrer"
-                  className="rounded-xl bg-[#004B5C] px-4 py-2.5 text-xs font-semibold text-white"
-                >
-                  Open Original ↗
-                </a>
-
-              </div>
-            </div>
-
+          <div className="flex gap-2">
+            <a
+              href={item.file_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={primaryButton}
+            >
+              Open original
+              <Icon name="external" />
+            </a>
+            <button
+              type="button"
+              aria-label="Close preview"
+              onClick={() => dialogRef.current?.close()}
+              className={quietButton}
+            >
+              <Icon name="close" />
+            </button>
           </div>
         </div>
-      )}
-    </main>
+
+        <iframe
+          src={getPreviewUrl(item.file_url)}
+          title={item.description || documentTitle(item)}
+          className="min-h-0 w-full flex-1 border-0 bg-[#F7F0EC]"
+          allowFullScreen
+        />
+      </div>
+    </dialog>
   );
 }

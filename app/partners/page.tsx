@@ -1,11 +1,13 @@
 import TopNav from "@/app/components/TopNav";
+import { Icon, focusRing } from "@/app/components/ui";
 
 type Partner = {
   name: string;
   domain: string;
   url: string;
   initials: string;
-  thumbnail: string;
+  // Kosong bila situs mitra tidak punya ikon yang layak tampil; inisial dipakai sebagai gantinya.
+  thumbnail?: string;
 };
 
 const partners: Partner[] = [
@@ -30,16 +32,12 @@ const partners: Partner[] = [
     domain: "japesda.or.id",
     url: "https://japesda.or.id/",
     initials: "JPD",
-    thumbnail:
-      "https://www.google.com/s2/favicons?domain=japesda.or.id&sz=256",
   },
   {
     name: "Yayasan Pionir Bulungan",
     domain: "pionir.or.id",
     url: "https://pionir.or.id/",
     initials: "YPB",
-    thumbnail:
-      "https://www.google.com/s2/favicons?domain=pionir.or.id&sz=256",
   },
   {
     name: "Tananua Flores",
@@ -54,8 +52,6 @@ const partners: Partner[] = [
     domain: "konservasi-kakatua-indonesia.org",
     url: "https://konservasi-kakatua-indonesia.org/en/",
     initials: "KKI",
-    thumbnail:
-      "https://www.google.com/s2/favicons?domain=konservasi-kakatua-indonesia.org&sz=256",
   },
   {
     name: "Toli Toli Labengki Giant Clam Conservation",
@@ -85,98 +81,63 @@ const partners: Partner[] = [
 
 export default function PartnersPage() {
   return (
-    <main className="min-h-screen bg-[#F7F0EC] text-[#004B5C]">
+    <main className="min-h-screen bg-[#F7F0EC] text-base text-black">
       <TopNav />
 
-      <div className="mx-auto max-w-7xl px-6 py-10 lg:px-8">
-        {/* Header */}
-        <section>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#730A2D]">
-            Partnership Network
-          </p>
-
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">
+      <header className="pi-pattern-band bg-[#004B5C] text-white">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 sm:px-6 md:flex-row md:items-end md:justify-between lg:px-8">
+          <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">
             Partners
           </h1>
-
-          <p className="mt-3 max-w-3xl text-sm leading-6 text-black/60 md:text-base">
-            Explore the websites and public presence of Planet Indonesia
-            partner organizations.
+          <p className="text-sm text-white/80">
+            {partners.length} partner websites
           </p>
-        </section>
+        </div>
+      </header>
 
-        {/* Partner count */}
-        <section className="mt-6">
-          <p className="text-sm text-black/50">
-            <span className="font-semibold text-[#004B5C]">
-              {partners.length}
-            </span>{" "}
-            partner websites
-          </p>
-        </section>
-
-        {/* Partner grid */}
-        <section className="mt-8 pb-16">
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {partners.map((partner) => (
-              <a
-                key={partner.url}
-                href={partner.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group overflow-hidden rounded-2xl border border-[#004B5C]/10 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+      <ul className="mx-auto grid max-w-7xl gap-3 px-4 py-6 sm:grid-cols-2 sm:px-6 lg:grid-cols-3 lg:px-8 lg:py-8">
+        {partners.map((partner) => (
+          <li key={partner.url}>
+            <a
+              href={partner.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`group flex h-full items-center gap-4 rounded-lg border border-[#004B5C]/15 bg-white p-4 transition-colors hover:border-[#004B5C]/50 ${focusRing}`}
+            >
+              <span
+                aria-hidden="true"
+                className="flex h-14 w-14 shrink-0 items-center justify-center rounded-md bg-[#F7F0EC] text-sm font-semibold text-[#004B5C]"
               >
-                {/* Thumbnail */}
-                <div className="relative flex aspect-[16/9] items-center justify-center overflow-hidden bg-[#004B5C]/5">
-                  <div className="absolute inset-0 bg-gradient-to-br from-[#004B5C]/5 via-white to-[#FFB432]/10" />
+                {partner.thumbnail ? (
+                  <img
+                    src={partner.thumbnail}
+                    alt=""
+                    className="h-8 w-8 object-contain"
+                    loading="lazy"
+                  />
+                ) : (
+                  partner.initials
+                )}
+              </span>
 
-                  <div className="relative flex h-24 w-24 items-center justify-center rounded-2xl border border-[#004B5C]/10 bg-white shadow-sm">
-                    <img
-                      src={partner.thumbnail}
-                      alt={`${partner.name} website`}
-                      className="h-14 w-14 object-contain"
-                      loading="lazy"
-                    />
-                  </div>
+              <span className="min-w-0 flex-1">
+                <span className="block font-semibold text-[#004B5C]">
+                  {partner.name}
+                </span>
+                <span className="mt-0.5 block text-sm text-black/65 [overflow-wrap:anywhere]">
+                  {partner.domain}
+                </span>
+                <span className="sr-only">Opens in a new tab</span>
+              </span>
 
-                  <span className="absolute bottom-4 left-4 rounded-full bg-white/90 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[#004B5C] shadow-sm">
-                    Partner
-                  </span>
-
-                  <span className="absolute bottom-4 right-4 rounded-full bg-[#004B5C] px-3 py-1 text-[10px] font-semibold text-white opacity-0 transition group-hover:opacity-100">
-                    Visit website ↗
-                  </span>
-                </div>
-
-                {/* Content */}
-                <div className="p-5">
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="min-w-0">
-                      <h2 className="text-lg font-semibold leading-6 text-[#004B5C]">
-                        {partner.name}
-                      </h2>
-
-                      <p className="mt-2 text-sm text-black/45">
-                        {partner.domain}
-                      </p>
-                    </div>
-
-                    <span className="shrink-0 text-lg text-[#004B5C]/35 transition group-hover:text-[#004B5C]">
-                      ↗
-                    </span>
-                  </div>
-
-                  <div className="mt-5">
-                    <span className="inline-flex rounded-full bg-[#004B5C]/6 px-3 py-1 text-[11px] font-semibold text-[#004B5C]/70">
-                      Official website
-                    </span>
-                  </div>
-                </div>
-              </a>
-            ))}
-          </div>
-        </section>
-      </div>
+              <Icon
+                name="external"
+                className="text-black/60 group-hover:text-[#004B5C]"
+              />
+            </a>
+          </li>
+        ))}
+      </ul>
     </main>
   );
 }
