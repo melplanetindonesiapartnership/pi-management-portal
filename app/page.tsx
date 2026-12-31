@@ -444,9 +444,8 @@ export default function Home() {
   ] = useState("All Priority");
   
   /* Year & Month Filters */
-const [yearFilter, setYearFilter] = useState(
-  String(new Date().getFullYear())
-);
+// Semua tahun, supaya tugas terlambat dari tahun lalu tetap terlihat.
+const [yearFilter, setYearFilter] = useState("All Time");
 
 const [monthFilter, setMonthFilter] = useState(
   "All Months"
@@ -1078,9 +1077,7 @@ const monthOptions = [
 
   setPicFilter("All PIC");
 
-  setYearFilter(
-    String(new Date().getFullYear())
-  );
+  setYearFilter("All Time");
 
   setMonthFilter("All Months");
 
@@ -1192,7 +1189,7 @@ const monthOptions = [
 
   const resetNeeded =
     picFilter !== "All PIC" ||
-    yearFilter !== String(new Date().getFullYear()) ||
+    yearFilter !== "All Time" ||
     monthFilter !== "All Months" ||
     searchQuery !== "" ||
     statusFilter !== "All Status" ||
