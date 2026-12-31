@@ -9,9 +9,12 @@ import {
   Icon,
   ListSkeleton,
   Metric,
+  PageHeader,
   asOption,
   focusRing,
   listStyle,
+  primaryButton,
+  quietButton,
 } from "../components/ui";
 
 type DirectoryItem = {
@@ -355,16 +358,10 @@ export default function DirectoryPage() {
     <main className="min-h-screen bg-[#F7F0EC] text-base text-black">
       <TopNav />
 
-      <header className="pi-pattern-band bg-[#004B5C] text-white">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 sm:px-6 md:flex-row md:items-end md:justify-between lg:px-8">
-          <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">
-            Partnership Directory
-          </h1>
-          <p className="text-sm text-white/80">
-            Proposals, logframes, reports, and data for each partner
-          </p>
-        </div>
-      </header>
+      <PageHeader
+        title="Partnership Directory"
+        aside="Proposals, logframes, reports, and data for each partner"
+      />
 
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
         <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-[#004B5C]/15 bg-[#004B5C]/15 lg:grid-cols-4">
@@ -533,10 +530,6 @@ export default function DirectoryPage() {
     </main>
   );
 }
-
-const primaryButton = `inline-flex shrink-0 items-center gap-1 rounded-md bg-[#004B5C] px-3 py-2 text-sm font-medium text-white hover:bg-[#004B5C]/90 ${focusRing}`;
-
-const quietButton = `inline-flex shrink-0 items-center gap-1 rounded-md border border-[#004B5C]/30 bg-white px-3 py-2 text-sm font-medium text-[#004B5C] hover:border-[#004B5C] ${focusRing}`;
 
 function count(value: number, noun: string) {
   return `${value} ${noun}${value === 1 ? "" : "s"}`;

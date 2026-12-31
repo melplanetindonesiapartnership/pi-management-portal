@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { useParams } from "next/navigation";
 import TopNav from "@/app/components/TopNav";
+import { EmptyState, PageHeader } from "@/app/components/ui";
 
 type ReportConfig = {
   slug: string;
@@ -59,202 +59,32 @@ export default function LearningReportPage() {
 
   const report = reports.find((item) => item.slug === slug);
 
-  if (!report) {
-    return (
-      <main
-        style={{
-          minHeight: "100vh",
-          background: "#F7F0EC",
-          color: "#004B5C",
-        }}
-      >
-        <TopNav />
-
-        <section
-          style={{
-            maxWidth: "1200px",
-            margin: "0 auto",
-            padding: "105px 24px 80px",
-          }}
-        >
-          <Link
-            href="/learning"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "8px",
-              marginBottom: "32px",
-              padding: "10px 16px",
-              borderRadius: "999px",
-              border: "1px solid rgba(0,75,92,0.18)",
-              background: "#FFFFFF",
-              color: "#004B5C",
-              textDecoration: "none",
-              fontSize: "13px",
-              fontWeight: 700,
-            }}
-          >
-            ← Back to Learning
-          </Link>
-
-          <div
-            style={{
-              background: "#FFFFFF",
-              borderRadius: "24px",
-              padding: "48px",
-              border: "1px solid rgba(0,75,92,0.10)",
-              boxShadow: "0 16px 40px rgba(0,75,92,0.08)",
-            }}
-          >
-            <div
-              style={{
-                fontSize: "13px",
-                fontWeight: 700,
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                color: "#730A2D",
-                marginBottom: "12px",
-              }}
-            >
-              Learning report
-            </div>
-
-            <h1
-              style={{
-                margin: 0,
-                fontSize: "42px",
-                lineHeight: 1.1,
-                fontWeight: 700,
-              }}
-            >
-              Report not found
-            </h1>
-
-            <p
-              style={{
-                marginTop: "16px",
-                marginBottom: 0,
-                fontSize: "16px",
-                lineHeight: 1.7,
-                color: "rgba(0,75,92,0.72)",
-              }}
-            >
-              Report dengan slug{" "}
-              <strong>{slug || "(empty)"}</strong> tidak ditemukan.
-            </p>
-          </div>
-        </section>
-      </main>
-    );
-  }
-
   return (
-    <main
-      style={{
-        minHeight: "100vh",
-        background: "#F7F0EC",
-        color: "#004B5C",
-      }}
-    >
+    <main className="min-h-screen bg-[#F7F0EC] text-base text-black">
       <TopNav />
 
-      <section
-        style={{
-          maxWidth: "1400px",
-          margin: "0 auto",
-          padding: "105px 24px 40px",
-        }}
-      >
-        {/* BACK TO LEARNING */}
-        <Link
-          href="/learning"
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "8px",
-            marginBottom: "28px",
-            padding: "10px 16px",
-            borderRadius: "999px",
-            border: "1px solid rgba(0,75,92,0.18)",
-            background: "#FFFFFF",
-            color: "#004B5C",
-            textDecoration: "none",
-            fontSize: "13px",
-            fontWeight: 700,
-          }}
-        >
-          ← Back to Learning
-        </Link>
+      <PageHeader
+        title={report?.title ?? "Report not found"}
+        back={{ href: "/publications", label: "Publications" }}
+      />
 
-        {/* REPORT HEADER */}
-        <div
-          style={{
-            marginBottom: "28px",
-          }}
-        >
-          <div
-            style={{
-              fontSize: "13px",
-              fontWeight: 700,
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-              color: "#730A2D",
-              marginBottom: "10px",
-            }}
-          >
-            {report.category}
-          </div>
-
-          <h1
-            style={{
-              margin: 0,
-              fontSize: "clamp(32px, 5vw, 56px)",
-              lineHeight: 1.05,
-              fontWeight: 700,
-              letterSpacing: "-0.03em",
-            }}
-          >
-            {report.title}
-          </h1>
-
-          <p
-            style={{
-              marginTop: "16px",
-              maxWidth: "760px",
-              fontSize: "17px",
-              lineHeight: 1.7,
-              color: "rgba(0,75,92,0.72)",
-            }}
-          >
-            {report.description}
-          </p>
-        </div>
-
-        {/* HTML REPORT */}
-        <div
-          style={{
-            width: "100%",
-            background: "#FFFFFF",
-            borderRadius: "24px",
-            overflow: "hidden", 
-            border: "1px solid rgba(0,75,92,0.10)",
-            boxShadow: "0 18px 50px rgba(0,75,92,0.10)",
-          }}
-        >
-          <iframe
-            src={report.htmlPath}
-            title={report.title}
-            style={{
-              display: "block",
-              width: "100%",
-              height: "calc(100vh - 230px)",
-              minHeight: "800px",
-              border: "none",
-              background: "#FFFFFF",
-            }}
-          />
-        </div>
-      </section>
+      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+        {report ? (
+          <>
+            <p>{report.description}</p>
+            <p className="mb-4 mt-1 text-sm text-black/65">{report.category}</p>
+            <iframe
+              src={report.htmlPath}
+              title={report.title}
+              className="block h-[calc(100vh-230px)] min-h-[800px] w-full rounded-lg border border-[#004B5C]/15 bg-white"
+            />
+          </>
+        ) : (
+          <EmptyState>
+            No report matches this address. Go back to Publications to find it.
+          </EmptyState>
+        )}
+      </div>
     </main>
   );
 }

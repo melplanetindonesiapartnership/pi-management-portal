@@ -1,5 +1,5 @@
 import TopNav from "@/app/components/TopNav";
-import { Icon, focusRing } from "@/app/components/ui";
+import { Icon, PageHeader, focusRing } from "@/app/components/ui";
 
 type Partner = {
   name: string;
@@ -84,16 +84,10 @@ export default function PartnersPage() {
     <main className="min-h-screen bg-[#F7F0EC] text-base text-black">
       <TopNav />
 
-      <header className="pi-pattern-band bg-[#004B5C] text-white">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 sm:px-6 md:flex-row md:items-end md:justify-between lg:px-8">
-          <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">
-            Partners
-          </h1>
-          <p className="text-sm text-white/80">
-            {partners.length} partner websites
-          </p>
-        </div>
-      </header>
+      <PageHeader
+        title="Partners"
+        aside={`${partners.length} partner websites`}
+      />
 
       <ul className="mx-auto grid max-w-7xl gap-3 px-4 py-6 sm:grid-cols-2 sm:px-6 lg:grid-cols-3 lg:px-8 lg:py-8">
         {partners.map((partner) => (

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 
 export const focusRing =
@@ -6,8 +7,87 @@ export const focusRing =
 export const listStyle =
   "divide-y divide-[#004B5C]/10 overflow-hidden rounded-lg border border-[#004B5C]/15 bg-white";
 
+export const primaryButton = `inline-flex shrink-0 items-center gap-1 rounded-md bg-[#004B5C] px-3 py-2 text-sm font-medium text-white hover:bg-[#004B5C]/90 ${focusRing}`;
+
+export const quietButton = `inline-flex shrink-0 items-center gap-1 rounded-md border border-[#004B5C]/30 bg-white px-3 py-2 text-sm font-medium text-[#004B5C] hover:border-[#004B5C] ${focusRing}`;
+
 export function asOption(value: string) {
   return { value, label: value };
+}
+
+export function PageHeader({
+  title,
+  aside,
+  back,
+}: {
+  title: string;
+  aside?: string;
+  back?: { href: string; label: string };
+}) {
+  return (
+    <header className="pi-pattern-band bg-[#004B5C] text-white">
+      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+        {back ? (
+          <Link
+            href={back.href}
+            className="mb-2 inline-block text-sm text-white/80 underline-offset-4 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            ← {back.label}
+          </Link>
+        ) : null}
+        <div className="flex flex-col gap-x-8 gap-y-2 md:flex-row md:items-end md:justify-between">
+          <h1 className="text-2xl font-semibold tracking-tight text-balance md:text-3xl">
+            {title}
+          </h1>
+          {aside ? (
+            <p className="text-sm text-white/80 md:shrink-0">{aside}</p>
+          ) : null}
+        </div>
+      </div>
+    </header>
+  );
+}
+
+export function MediaCard({
+  href,
+  image,
+  title,
+  description,
+  meta,
+}: {
+  href: string;
+  image: string;
+  title: string;
+  description: string;
+  meta: string[];
+}) {
+  return (
+    <Link
+      href={href}
+      className={`group flex h-full flex-col overflow-hidden rounded-lg border border-[#004B5C]/15 bg-white transition-colors hover:border-[#004B5C]/50 ${focusRing}`}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element -- berkas di balik login, diminta langsung oleh browser */}
+      <img
+        src={image}
+        alt=""
+        loading="lazy"
+        className="aspect-video w-full border-b border-[#004B5C]/15 object-cover object-top"
+      />
+      <span className="flex flex-1 flex-col p-4">
+        <span className="text-lg font-semibold leading-6 text-[#004B5C] group-hover:underline">
+          {title}
+        </span>
+        <span className="mt-2 block text-base text-black/75">{description}</span>
+        <span className="mt-auto block pt-3 text-sm text-black/65">
+          {meta.map((line) => (
+            <span key={line} className="block">
+              {line}
+            </span>
+          ))}
+        </span>
+      </span>
+    </Link>
+  );
 }
 
 export function Metric({

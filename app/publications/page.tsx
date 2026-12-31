@@ -1,8 +1,16 @@
 "use client";
 
-import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import TopNav from "@/app/components/TopNav";
+import {
+  EmptyState,
+  FilterSelect,
+  Icon,
+  MediaCard,
+  PageHeader,
+  asOption,
+  focusRing,
+} from "@/app/components/ui";
 
 type PublicationSource = "YPI" | "Partners";
 
@@ -17,9 +25,7 @@ type Publication = {
   description: string;
   url: string;
   detailUrl?: string;
-  local?: boolean;
-  featured?: boolean;
-  image?: string;
+  image: string;
 };
 
 const publications: Publication[] = [
@@ -35,7 +41,6 @@ const publications: Publication[] = [
     description:
       "Laporan kegiatan penyusunan logframe, protokol komunikasi, dan rencana tindak lanjut Tahun 1 Hibah Waverly Street Foundation di Tarakan, Kalimantan Utara, 4–5 November 2026.",
     url: "/learning/reports/btor-pship009",
-    local: true,
     image: "/learning-reports/btor-pship009-cover.jpg",
   },
 
@@ -52,8 +57,6 @@ const publications: Publication[] = [
       "Publikasi hasil pelatihan Monitoring, Evaluation and Learning (MEL) dan SMART Patrol bersama mitra YPI tahun 2026.",
     url:
       "/learning/reports/pi-mel-smart-patrol-2026",
-    local: true,
-    featured: true,
     image:
       "/learning-reports/pi-mel-smart-patrol-2026-cover.jpg",
   },
@@ -70,8 +73,6 @@ const publications: Publication[] = [
       "Publication documenting forest loss and conservation-related findings from the Ilomata assessment.",
     url:
       "/learning/reports/ilomata-forest-loss-impact",
-    local: true,
-    featured: true,
     image:
       "/learning-reports/ilomata-cover.jpg",
   },
@@ -88,7 +89,6 @@ const publications: Publication[] = [
       "Knowledge publication on community forest management and related learning in Mentawai.",
     url:
       "/learning/reports/mentawai-community-forest",
-    local: true,
     image:
       "/learning-reports/mentawai-cover.png",
   },
@@ -113,546 +113,152 @@ const publications: Publication[] = [
   },
 ];
 
-const categories = [
-  "All Categories",
-  "Research Report",
-  "Impact Assessment",
-  "Policy Brief",
-  "Learning Publication",
-  "Case Study",
-  "Annual Report",
-  "Activity Report",
-  "Journal / Article",
-  "Publication",
-];
+function publisher(publication: Publication) {
+  return publication.source === "YPI" ? "YPI" : publication.partner;
+}
 
-const topics = [
-  "All Topics",
-  "Forest Conservation",
-  "Community Forestry",
-  "Community Governance",
-  "Community Conservation",
-  "Marine & Fisheries",
-  "Climate",
-  "Livelihoods",
-  "MEL & SMART Patrol",
-  "Mangrove",
-  "Rights & Access",
-  "Gender & Inclusion",
-];
+// Pilihan filter diambil dari data, jadi tidak ada pilihan yang hasilnya kosong.
+function optionsFrom(
+  allLabel: string,
+  value: (publication: Publication) => string
+) {
+  return [
+    { value: "All", label: allLabel },
+    ...Array.from(new Set(publications.map(value))).sort().map(asOption),
+  ];
+}
 
-const years = [
-  "All Years",
-  "2026",
-  "2025",
-  "2024",
-  "2023",
-  "2022",
-];
+const publisherOptions = optionsFrom("All publishers", publisher);
+const categoryOptions = optionsFrom("All categories", (item) => item.category);
+const topicOptions = optionsFrom("All topics", (item) => item.topic);
+const [allYears, ...years] = optionsFrom("All years", (item) =>
+  String(item.year)
+);
+const yearOptions = [allYears, ...years.reverse()];
+
+const noFilters = {
+  publisher: "All",
+  category: "All",
+  topic: "All",
+  year: "All",
+  search: "",
+};
 
 export default function PublicationsPage() {
-  const [source, setSource] = useState<
-    "All" | PublicationSource
-  >("All");
+  const [filters, setFilters] = useState(noFilters);
 
-  const [partner, setPartner] =
-    useState("All Partners");
+  const setFilter = (name: keyof typeof noFilters) => (value: string) =>
+    setFilters((current) => ({ ...current, [name]: value }));
 
-  const [category, setCategory] =
-    useState("All Categories");
+  const query = filters.search.trim().toLowerCase();
+  const matches = (filter: string, value: string) =>
+    filter === "All" || filter === value;
 
-  const [topic, setTopic] =
-    useState("All Topics");
+  const results = publications.filter(
+    (item) =>
+      matches(filters.publisher, publisher(item)) &&
+      matches(filters.category, item.category) &&
+      matches(filters.topic, item.topic) &&
+      matches(filters.year, String(item.year)) &&
+      [item.title, item.description, item.topic, publisher(item)]
+        .join(" ")
+        .toLowerCase()
+        .includes(query)
+  );
 
-  const [year, setYear] =
-    useState("All Years");
-
-  const [search, setSearch] =
-    useState("");
-
-  const partners = useMemo(() => {
-    const partnerNames = publications
-      .map((publication) => publication.partner)
-      .filter(Boolean);
-
-    return [
-      "All Partners",
-      ...Array.from(new Set(partnerNames)),
-    ];
-  }, []);
-
-  const filteredPublications = useMemo(() => {
-    const query = search.trim().toLowerCase();
-
-    return publications.filter((publication) => {
-      const matchesSource =
-        source === "All" ||
-        publication.source === source;
-
-      const matchesPartner =
-        partner === "All Partners" ||
-        publication.partner === partner;
-
-      const matchesCategory =
-        category === "All Categories" ||
-        publication.category === category;
-
-      const matchesTopic =
-        topic === "All Topics" ||
-        publication.topic === topic;
-
-      const matchesYear =
-        year === "All Years" ||
-        String(publication.year) === year;
-
-      const matchesSearch =
-        !query ||
-        publication.title
-          .toLowerCase()
-          .includes(query) ||
-        publication.description
-          .toLowerCase()
-          .includes(query) ||
-        publication.topic
-          .toLowerCase()
-          .includes(query) ||
-        publication.partner
-          .toLowerCase()
-          .includes(query);
-
-      return (
-        matchesSource &&
-        matchesPartner &&
-        matchesCategory &&
-        matchesTopic &&
-        matchesYear &&
-        matchesSearch
-      );
-    });
-  }, [
-    source,
-    partner,
-    category,
-    topic,
-    year,
-    search,
-  ]);
-
-  const featuredPublications =
-    filteredPublications.filter(
-      (publication) => publication.featured
+  const hasFilters =
+    query !== "" ||
+    [filters.publisher, filters.category, filters.topic, filters.year].some(
+      (value) => value !== "All"
     );
 
-  function resetFilters() {
-    setSource("All");
-    setPartner("All Partners");
-    setCategory("All Categories");
-    setTopic("All Topics");
-    setYear("All Years");
-    setSearch("");
-  }
-
-  const hasActiveFilters =
-    source !== "All" ||
-    partner !== "All Partners" ||
-    category !== "All Categories" ||
-    topic !== "All Topics" ||
-    year !== "All Years" ||
-    search.trim() !== "";
-
   return (
-    <main className="min-h-screen bg-[#F7F0EC] text-[#004B5C]">
+    <main className="min-h-screen bg-[#F7F0EC] text-base text-black">
       <TopNav />
 
-      <div className="mx-auto max-w-7xl px-6 py-10 lg:px-8">
-        {/* ===================================================== */}
-        {/* HEADER */}
-        {/* ===================================================== */}
+      <PageHeader
+        title="Publications"
+        aside="Knowledge from YPI and our partners"
+      />
 
-        <section>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#730A2D]">
-            Knowledge Library
-          </p>
-
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">
-            Publications
-          </h1>
-
-          <p className="mt-3 max-w-3xl text-sm leading-6 text-black/60 md:text-base">
-            Knowledge & publications from YPI and our partners.
-          </p>
-        </section>
-
-        {/* ===================================================== */}
-        {/* SOURCE */}
-        {/* ===================================================== */}
-
-        <section className="mt-8">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-black/45">
-            Source
-          </p>
-
-          <div className="flex flex-wrap gap-2">
-            {(
-              ["All", "YPI", "Partners"] as const
-            ).map((item) => (
-              <button
-                key={item}
-                type="button"
-                onClick={() => setSource(item)}
-                className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
-                  source === item
-                    ? "bg-[#004B5C] text-white"
-                    : "border border-[#004B5C]/10 bg-white text-[#004B5C]/65 hover:text-[#004B5C]"
-                }`}
-              >
-                {item}
-              </button>
-            ))}
+      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="relative min-w-0 flex-1 basis-64">
+            <Icon
+              name="search"
+              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-black/60"
+            />
+            <input
+              type="search"
+              aria-label="Search publications"
+              value={filters.search}
+              onChange={(event) => setFilter("search")(event.target.value)}
+              placeholder="Search publications…"
+              className={`w-full rounded-md border border-[#004B5C]/20 bg-white py-2 pl-10 pr-3 text-base placeholder:text-black/60 sm:text-sm ${focusRing}`}
+            />
           </div>
-        </section>
-
-        {/* ===================================================== */}
-        {/* SEARCH */}
-        {/* ===================================================== */}
-
-        <section className="mt-6">
-          <input
-            type="search"
-            value={search}
-            onChange={(event) =>
-              setSearch(event.target.value)
-            }
-            placeholder="Search publications..."
-            className="w-full rounded-2xl border border-[#004B5C]/10 bg-white px-5 py-3.5 text-sm text-[#004B5C] outline-none transition placeholder:text-black/35 focus:border-[#004B5C]/30 focus:ring-2 focus:ring-[#004B5C]/10"
+          <FilterSelect
+            label="Publisher"
+            value={filters.publisher}
+            onChange={setFilter("publisher")}
+            options={publisherOptions}
           />
-        </section>
-
-        {/* ===================================================== */}
-        {/* FILTERS */}
-        {/* ===================================================== */}
-
-        <section className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-          {/* Partner */}
-          <select
-            value={partner}
-            onChange={(event) =>
-              setPartner(event.target.value)
-            }
-            className="rounded-xl border border-[#004B5C]/10 bg-white px-4 py-3 text-sm text-[#004B5C] outline-none"
-          >
-            {partners.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
-            ))}
-          </select>
-
-          {/* Category */}
-          <select
-            value={category}
-            onChange={(event) =>
-              setCategory(event.target.value)
-            }
-            className="rounded-xl border border-[#004B5C]/10 bg-white px-4 py-3 text-sm text-[#004B5C] outline-none"
-          >
-            {categories.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
-            ))}
-          </select>
-
-          {/* Year */}
-          <select
-            value={year}
-            onChange={(event) =>
-              setYear(event.target.value)
-            }
-            className="rounded-xl border border-[#004B5C]/10 bg-white px-4 py-3 text-sm text-[#004B5C] outline-none"
-          >
-            {years.map((item) => (
-              <option key={item}>{item}</option>
-            ))}
-          </select>
-
-          {/* Topic */}
-          <select
-            value={topic}
-            onChange={(event) =>
-              setTopic(event.target.value)
-            }
-            className="rounded-xl border border-[#004B5C]/10 bg-white px-4 py-3 text-sm text-[#004B5C] outline-none"
-          >
-            {topics.map((item) => (
-              <option key={item}>{item}</option>
-            ))}
-          </select>
-        </section>
-
-        {/* ===================================================== */}
-        {/* RESULT SUMMARY */}
-        {/* ===================================================== */}
-
-        <section className="mt-6 flex items-center justify-between gap-4">
-          <p className="text-sm text-black/55">
-            Showing{" "}
-            <span className="font-semibold text-[#004B5C]">
-              {filteredPublications.length}
-            </span>{" "}
-            publications
-          </p>
-
-          {hasActiveFilters && (
+          <FilterSelect
+            label="Category"
+            value={filters.category}
+            onChange={setFilter("category")}
+            options={categoryOptions}
+          />
+          <FilterSelect
+            label="Topic"
+            value={filters.topic}
+            onChange={setFilter("topic")}
+            options={topicOptions}
+          />
+          <FilterSelect
+            label="Year"
+            value={filters.year}
+            onChange={setFilter("year")}
+            options={yearOptions}
+          />
+          {hasFilters ? (
             <button
               type="button"
-              onClick={resetFilters}
-              className="text-sm font-semibold text-[#730A2D] hover:underline"
+              onClick={() => setFilters(noFilters)}
+              className={`rounded-md px-2 py-2 text-sm font-medium text-[#730A2D] hover:underline ${focusRing}`}
             >
-              Clear filters
+              Reset filters
             </button>
-          )}
-        </section>
+          ) : null}
+        </div>
 
-        {/* ===================================================== */}
-        {/* FEATURED */}
-        {/* ===================================================== */}
+        <p className="mb-3 mt-4 text-sm text-black/65" aria-live="polite">
+          {results.length === 1
+            ? "1 publication"
+            : `${results.length} publications`}
+        </p>
 
-        {featuredPublications.length > 0 && (
-          <section className="mt-8">
-            <div className="mb-4">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#730A2D]">
-                Featured
-              </p>
-
-              <h2 className="mt-1 text-xl font-semibold">
-                Featured Publications
-              </h2>
-            </div>
-
-            <div className="grid gap-5 md:grid-cols-2">
-              {featuredPublications.map(
-                (publication) => (
-                  <PublicationCard
-                    key={publication.id}
-                    publication={publication}
-                  />
-                )
-              )}
-            </div>
-          </section>
+        {results.length === 0 ? (
+          <EmptyState>No publications match these filters.</EmptyState>
+        ) : (
+          <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {results.map((item) => (
+              <li key={item.id}>
+                <MediaCard
+                  href={item.detailUrl ?? item.url}
+                  image={item.image}
+                  title={item.title}
+                  description={item.description}
+                  meta={[
+                    `${publisher(item)}, ${item.year}`,
+                    `${item.category}, ${item.topic}`,
+                  ]}
+                />
+              </li>
+            ))}
+          </ul>
         )}
-
-        {/* ===================================================== */}
-        {/* LATEST */}
-        {/* ===================================================== */}
-
-        <section className="mt-10 pb-16">
-          <div className="mb-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#730A2D]">
-              Library
-            </p>
-
-            <h2 className="mt-1 text-xl font-semibold">
-              Latest Publications
-            </h2>
-          </div>
-
-          {filteredPublications.length === 0 ? (
-            <div className="rounded-2xl border border-[#004B5C]/10 bg-white px-6 py-12 text-center">
-              <p className="text-sm font-semibold text-[#004B5C]">
-                No publications found.
-              </p>
-
-              <p className="mt-2 text-sm text-black/50">
-                Try changing the search or filters.
-              </p>
-            </div>
-          ) : (
-            <div className="grid gap-4">
-              {filteredPublications.map(
-                (publication) => (
-                  <PublicationListItem
-                    key={publication.id}
-                    publication={publication}
-                  />
-                )
-              )}
-            </div>
-          )}
-        </section>
       </div>
     </main>
-  );
-}
-
-/* ============================================================= */
-/* FEATURED CARD                                                  */
-/* ============================================================= */
-
-function PublicationCard({
-  publication,
-}: {
-  publication: Publication;
-}) {
-  return (
-    <article className="overflow-hidden rounded-2xl border border-[#004B5C]/10 bg-white shadow-sm">
-      {publication.image ? (
-        <div className="aspect-[16/8] overflow-hidden bg-[#004B5C]/5">
-          <img
-            src={publication.image}
-            alt={publication.title}
-            className="h-full w-full object-cover"
-          />
-        </div>
-      ) : (
-        <div className="flex aspect-[16/8] items-center justify-center bg-[#004B5C]/5 text-sm font-semibold text-[#004B5C]/40">
-          Publication
-        </div>
-      )}
-
-      <div className="p-5">
-        <SourceBadge publication={publication} />
-
-        <h3 className="mt-3 text-xl font-semibold leading-7 text-[#004B5C]">
-          {publication.title}
-        </h3>
-
-        <p className="mt-2 text-sm leading-6 text-black/55">
-          {publication.description}
-        </p>
-
-        <PublicationMeta publication={publication} />
-
-        <PublicationLink publication={publication} />
-      </div>
-    </article>
-  );
-}
-
-/* ============================================================= */
-/* LIST ITEM                                                       */
-/* ============================================================= */
-
-function PublicationListItem({
-  publication,
-}: {
-  publication: Publication;
-}) {
-  return (
-    <article className="flex flex-col gap-5 rounded-2xl border border-[#004B5C]/10 bg-white p-5 shadow-sm md:flex-row md:items-center">
-      <div className="hidden h-24 w-32 shrink-0 overflow-hidden rounded-xl bg-[#004B5C]/5 md:block">
-        {publication.image ? (
-          <img
-            src={publication.image}
-            alt={publication.title}
-            className="h-full w-full object-cover"
-          />
-        ) : (
-          <div className="flex h-full items-center justify-center text-xs font-semibold text-[#004B5C]/35">
-            Publication
-          </div>
-        )}
-      </div>
-
-      <div className="min-w-0 flex-1">
-        <SourceBadge publication={publication} />
-
-        <h3 className="mt-2 text-lg font-semibold text-[#004B5C]">
-          {publication.title}
-        </h3>
-
-        <p className="mt-1 text-sm leading-6 text-black/55">
-          {publication.description}
-        </p>
-
-        <PublicationMeta publication={publication} />
-      </div>
-
-      <PublicationLink publication={publication} />
-    </article>
-  );
-}
-
-/* ============================================================= */
-/* SOURCE BADGE                                                    */
-/* ============================================================= */
-
-function SourceBadge({
-  publication,
-}: {
-  publication: Publication;
-}) {
-  const label =
-    publication.source === "YPI"
-      ? "YPI"
-      : publication.partner || "Partner";
-
-  return (
-    <span className="inline-flex rounded-full bg-[#004B5C]/8 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[#004B5C]">
-      {label}
-    </span>
-  );
-}
-
-/* ============================================================= */
-/* META                                                             */
-/* ============================================================= */
-
-function PublicationMeta({
-  publication,
-}: {
-  publication: Publication;
-}) {
-  return (
-    <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-black/45">
-      <span>{publication.category}</span>
-
-      <span>·</span>
-
-      <span>{publication.year}</span>
-
-      <span>·</span>
-
-      <span>{publication.topic}</span>
-    </div>
-  );
-}
-
-/* ============================================================= */
-/* PUBLICATION LINK                                                */
-/* ============================================================= */
-
-function PublicationLink({
-  publication,
-}: {
-  publication: Publication;
-}) {
-  /*
-   * YPI publication:
-   * stay inside the PI portal.
-   */
-  if (publication.source === "YPI") {
-    return (
-      <a
-        href={publication.url}
-        className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-[#004B5C] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#003D4A]"
-      >
-        View Publication
-      </a>
-    );
-  }
-
-  /*
-   * Partner publication:
-   * open internal PI publication detail page first.
-   */
-  return (
-    <Link
-      href={publication.detailUrl || publication.url}
-      className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-[#004B5C] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#003D4A]"
-    >
-      View Publication
-    </Link>
   );
 }

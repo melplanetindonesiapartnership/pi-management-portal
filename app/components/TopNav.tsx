@@ -23,7 +23,8 @@ type Section =
 function sectionForPath(pathname: string): Section {
   if (
     pathname === "/publications" ||
-    pathname.startsWith("/publications/")
+    pathname.startsWith("/publications/") ||
+    pathname.startsWith("/learning/reports/")
   ) {
     return "publications";
   }
