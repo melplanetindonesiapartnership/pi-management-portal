@@ -148,20 +148,17 @@ export default function TopNav() {
       return;
     }
 
-    const navRect =
-      nav.getBoundingClientRect();
-
-    const targetRect =
-      target.getBoundingClientRect();
-
-    const left =
-      targetRect.left - navRect.left;
+    // offsetLeft tetap benar walau menu sedang tergeser di layar sempit.
+    const left = target.offsetLeft;
 
     pill.style.width =
-      `${targetRect.width}px`;
+      `${target.offsetWidth}px`;
 
     pill.style.transform =
       `translateX(${left}px)`;
+
+    nav.scrollLeft =
+      left - (nav.clientWidth - target.offsetWidth) / 2;
   }
 
   /*
@@ -280,38 +277,28 @@ export default function TopNav() {
 
   return (
     <div className="sticky top-0 z-50 border-b border-white/10 bg-[#004B5C]">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-3 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 py-4 sm:px-6 lg:px-8">
 
-        {/* Brand */}
-        <div className="hidden shrink-0 items-center gap-2 md:flex">
-          <Image
-            src="/pi-logo-white.png"
-            alt="Yayasan Planet Indonesia"
-            width={44}
-            height={44}
-            priority
-          />
-
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/70">
-              Planet Indonesia
-            </p>
-
-            <p className="mt-0.5 text-xs text-white/45">
-              Management Portal
-            </p>
-          </div>
-        </div>
+        {/* Brand: logo utama resmi. unoptimized: berkas di balik login, diminta langsung oleh browser. */}
+        <Image
+          src="/pi-logo-lockup-white.png"
+          alt="Yayasan Planet Indonesia"
+          width={87}
+          height={40}
+          priority
+          unoptimized
+          className="hidden h-10 w-auto shrink-0 md:block"
+        />
 
         {/* Navigation */}
         <nav
           ref={navRef}
-          className="relative flex max-w-full items-center overflow-x-auto rounded-full bg-white/10 p-1"
+          className="relative flex max-w-full items-center overflow-x-auto rounded-full bg-white/10 p-1 [scrollbar-width:none]"
         >
           {/* Sliding pill */}
           <span
             ref={pillRef}
-            className="absolute bottom-1 left-0 top-1 rounded-full bg-[#2F8FA6] shadow-sm transition-all duration-300 ease-out"
+            className="absolute bottom-1 left-0 top-1 rounded-full bg-[#F7F0EC] shadow-sm transition-all duration-300 ease-out"
           />
 
           {/* Sprints (beranda; dulu Overview + Sprints) */}
@@ -319,10 +306,10 @@ export default function TopNav() {
             ref={sprintsRef}
             type="button"
             onClick={goToSprints}
-            className={`relative z-10 whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold transition ${
+            className={`relative z-10 whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold lg:max-xl:px-2 lg:max-xl:text-[13px] transition ${
               activeSection === "sprints"
-                ? "text-white"
-                : "text-white/60 hover:text-white"
+                ? "text-[#004B5C]"
+                : "text-white/75 hover:text-white"
             }`}
           >
             Sprints
@@ -333,17 +320,17 @@ export default function TopNav() {
             ref={monitoringRef}
             type="button"
             onClick={goToMonitoring}
-            className={`relative z-10 whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold transition ${
+            className={`relative z-10 whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold lg:max-xl:px-2 lg:max-xl:text-[13px] transition ${
               activeSection === "monitoring"
-                ? "text-white"
-                : "text-white/60 hover:text-white"
+                ? "text-[#004B5C]"
+                : "text-white/75 hover:text-white"
             }`}
           >
             Monitoring
           </button>
 
           {/* Programs */}
-          <span className="relative z-10 whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold text-white/30">
+          <span className="relative z-10 whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold lg:max-xl:px-2 lg:max-xl:text-[13px] text-white/50">
             Programs
           </span>
 
@@ -352,10 +339,10 @@ export default function TopNav() {
             ref={partnersRef}
             type="button"
             onClick={goToPartners}
-            className={`relative z-10 whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold transition ${
+            className={`relative z-10 whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold lg:max-xl:px-2 lg:max-xl:text-[13px] transition ${
               activeSection === "partners"
-                ? "text-white"
-                : "text-white/60 hover:text-white"
+                ? "text-[#004B5C]"
+                : "text-white/75 hover:text-white"
             }`}
           >
             Partners
@@ -366,10 +353,10 @@ export default function TopNav() {
             ref={performanceRef}
             type="button"
             onClick={goToPerformance}
-            className={`relative z-10 whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold transition ${
+            className={`relative z-10 whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold lg:max-xl:px-2 lg:max-xl:text-[13px] transition ${
               activeSection === "performance"
-                ? "text-white"
-                : "text-white/60 hover:text-white"
+                ? "text-[#004B5C]"
+                : "text-white/75 hover:text-white"
             }`}
           >
             Performance
@@ -380,10 +367,10 @@ export default function TopNav() {
             ref={publicationsRef}
             type="button"
             onClick={goToPublications}
-            className={`relative z-10 whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold transition ${
+            className={`relative z-10 whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold lg:max-xl:px-2 lg:max-xl:text-[13px] transition ${
               activeSection === "publications"
-                ? "text-white"
-                : "text-white/60 hover:text-white"
+                ? "text-[#004B5C]"
+                : "text-white/75 hover:text-white"
             }`}
           >
             Publications
@@ -394,10 +381,10 @@ export default function TopNav() {
             ref={directoryRef}
             type="button"
             onClick={goToDirectory}
-            className={`relative z-10 whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold transition ${
+            className={`relative z-10 whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold lg:max-xl:px-2 lg:max-xl:text-[13px] transition ${
               activeSection === "directory"
-                ? "text-white"
-                : "text-white/60 hover:text-white"
+                ? "text-[#004B5C]"
+                : "text-white/75 hover:text-white"
             }`}
           >
             Directory
@@ -408,10 +395,10 @@ export default function TopNav() {
             ref={eventOperationsRef}
             type="button"
             onClick={goToEventOperations}
-            className={`relative z-10 whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold transition ${
+            className={`relative z-10 whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold lg:max-xl:px-2 lg:max-xl:text-[13px] transition ${
               activeSection === "event-operations"
-                ? "text-white"
-                : "text-white/60 hover:text-white"
+                ? "text-[#004B5C]"
+                : "text-white/75 hover:text-white"
             }`}
           >
             Event Operations ↗
@@ -422,26 +409,15 @@ export default function TopNav() {
             ref={portalReviewRef}
             type="button"
             onClick={goToPortalReview}
-            className={`relative z-10 whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold transition ${
+            className={`relative z-10 whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold lg:max-xl:px-2 lg:max-xl:text-[13px] transition ${
               activeSection === "portal-review"
-                ? "text-white"
-                : "text-white/60 hover:text-white"
+                ? "text-[#004B5C]"
+                : "text-white/75 hover:text-white"
             }`}
           >
             Portal Review
           </button>
         </nav>
-
-        {/* Source */}
-        <div className="hidden shrink-0 text-right sm:block">
-          <p className="text-[10px] uppercase tracking-[0.12em] text-white/40">
-            Source
-          </p>
-
-          <p className="mt-0.5 text-xs font-medium text-white/70">
-            Notion
-          </p>
-        </div>
       </div>
     </div>
   );
