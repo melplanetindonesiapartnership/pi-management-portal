@@ -64,6 +64,66 @@ const reports: ReportConfig[] = [
   },
 
   {
+    slug: "btor-pship008",
+    title:
+      "21 Indikator, Dua Hari, Satu Meja: Seberapa Kuat Bukti di Balik Angka?",
+    category: "Activity Report",
+    description:
+      "BTOR PSHIP008: Penyelarasan Capaian Program dan MoV Logframe Project Darwin Extra bersama AKAR Global Inisiatif, Bengkulu, 4–5 Agustus 2026.",
+    htmlPath: "/learning-reports/btor-pship008.html",
+  },
+
+  {
+    slug: "btor-pship007",
+    title:
+      "Nilai Peserta Naik, Satu Pemahaman Justru Turun: Apa yang Terjadi di Kelas MEL?",
+    category: "Activity Report",
+    description:
+      "BTOR PSHIP007: Pelatihan Membangun Sistem MEL yang Akuntabel dan SMART Patrol bagi 10 mitra YPI, disusun dari BTOR dan draf prosiding, Gadog, Bogor, 27–31 Juli 2026.",
+    htmlPath: "/learning-reports/btor-pship007.html",
+  },
+
+  {
+    slug: "btor-pship006",
+    title:
+      "Tiga Desa di Jalur Gajah Kalimantan: Apa yang Sedang Mereka Siapkan?",
+    category: "Activity Report",
+    description:
+      "BTOR PSHIP006: Kunjungan ke Wilayah Kerja Yayasan Pionir, Tulin Onsoi, Nunukan, Kalimantan Utara, 10–16 Juni 2026.",
+    htmlPath: "/learning-reports/btor-pship006.html",
+  },
+
+  {
+    slug: "btor-pship005",
+    title:
+      "Bisakah Gerakan Masyarakat Membesar Tanpa Kehilangan Arah? Catatan dari Oxford",
+    category: "Activity Report",
+    description:
+      "BTOR PSHIP005: Partisipasi YPI dalam Skoll World Forum 2026, Oxford, Inggris, 21–24 April 2026.",
+    htmlPath: "/learning-reports/btor-pship005.html",
+  },
+
+  {
+    slug: "btor-pship003",
+    title:
+      "Hutan Sudah Diakui, Mengapa Masih Belum Terlindungi?",
+    category: "Activity Report",
+    description:
+      "BTOR PSHIP003: Pertemuan Tahunan Kemitraan YPI 2026 bersama 11 lembaga mitra, disusun dari BTOR dan notulen, Pontianak, 9–10 Februari 2026.",
+    htmlPath: "/learning-reports/btor-pship003.html",
+  },
+
+  {
+    slug: "btor-pship002",
+    title:
+      "Apa yang Tersisa Ketika Pendamping Pergi? Sembilan Orang Mencari Jawabannya di Dusun Dawar",
+    category: "Activity Report",
+    description:
+      "BTOR PSHIP002: Pertemuan dan Sharing Praktik Baik YPI bersama Mitra Baru, Pontianak dan Dusun Dawar, Bengkayang, Kalimantan Barat, 3–8 Februari 2026.",
+    htmlPath: "/learning-reports/btor-pship002.html",
+  },
+
+  {
     slug: "btor-pship012-tananua",
     title:
       "Empat Desa, 600 Hektare: Apa yang Masih Menahan Hak Kelola Hutan di Flores?",

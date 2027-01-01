@@ -30,6 +30,96 @@ type Publication = {
 
 const publications: Publication[] = [
   {
+    id: 14,
+    title:
+      "21 Indikator, Dua Hari, Satu Meja: Seberapa Kuat Bukti di Balik Angka?",
+    source: "YPI",
+    partner: "",
+    year: 2026,
+    category: "Activity Report",
+    topic: "MEL & SMART Patrol",
+    description:
+      "BTOR PSHIP008: Penyelarasan Capaian Program dan MoV Logframe Project Darwin Extra bersama AKAR Global Inisiatif, Bengkulu, 4–5 Agustus 2026.",
+    url: "/learning/reports/btor-pship008",
+    image: "/learning-reports/btor-pship008-cover.jpg",
+  },
+
+  {
+    id: 13,
+    title:
+      "Nilai Peserta Naik, Satu Pemahaman Justru Turun: Apa yang Terjadi di Kelas MEL?",
+    source: "YPI",
+    partner: "",
+    year: 2026,
+    category: "Activity Report",
+    topic: "MEL & SMART Patrol",
+    description:
+      "BTOR PSHIP007: Pelatihan Membangun Sistem MEL yang Akuntabel dan SMART Patrol bagi 10 mitra YPI, disusun dari BTOR dan draf prosiding, Gadog, Bogor, 27–31 Juli 2026.",
+    url: "/learning/reports/btor-pship007",
+    image: "/learning-reports/btor-pship007-cover.jpg",
+  },
+
+  {
+    id: 12,
+    title:
+      "Tiga Desa di Jalur Gajah Kalimantan: Apa yang Sedang Mereka Siapkan?",
+    source: "YPI",
+    partner: "",
+    year: 2026,
+    category: "Activity Report",
+    topic: "Forest Conservation",
+    description:
+      "BTOR PSHIP006: Kunjungan ke Wilayah Kerja Yayasan Pionir, Tulin Onsoi, Nunukan, Kalimantan Utara, 10–16 Juni 2026.",
+    url: "/learning/reports/btor-pship006",
+    image: "/learning-reports/btor-pship006-cover.jpg",
+  },
+
+  {
+    id: 11,
+    title:
+      "Bisakah Gerakan Masyarakat Membesar Tanpa Kehilangan Arah? Catatan dari Oxford",
+    source: "YPI",
+    partner: "",
+    year: 2026,
+    category: "Activity Report",
+    topic: "Community Conservation",
+    description:
+      "BTOR PSHIP005: Partisipasi YPI dalam Skoll World Forum 2026, Oxford, Inggris, 21–24 April 2026.",
+    url: "/learning/reports/btor-pship005",
+    image: "/learning-reports/btor-pship005-cover.jpg",
+  },
+
+  {
+    id: 10,
+    title:
+      "Hutan Sudah Diakui, Mengapa Masih Belum Terlindungi?",
+    source: "YPI",
+    partner: "",
+    year: 2026,
+    category: "Activity Report",
+    topic: "Community Forestry",
+    description:
+      "BTOR PSHIP003: Pertemuan Tahunan Kemitraan YPI 2026 bersama 11 lembaga mitra, disusun dari BTOR dan notulen, Pontianak, 9–10 Februari 2026.",
+    url: "/learning/reports/btor-pship003",
+    image: "/learning-reports/btor-pship003-cover.jpg",
+  },
+
+  {
+    id: 9,
+    title:
+      "Apa yang Tersisa Ketika Pendamping Pergi? Sembilan Orang Mencari Jawabannya di Dusun Dawar",
+    source: "YPI",
+    partner: "",
+    year: 2026,
+    category: "Activity Report",
+    topic: "Community Governance",
+    description:
+      "BTOR PSHIP002: Pertemuan dan Sharing Praktik Baik YPI bersama Mitra Baru, Pontianak dan Dusun Dawar, Bengkayang, Kalimantan Barat, 3–8 Februari 2026.",
+    url: "/learning/reports/btor-pship002",
+    image: "/learning-reports/btor-pship002-cover.jpg",
+  },
+
+  {
     id: 8,
     title:
       "Empat Desa, 600 Hektare: Apa yang Masih Menahan Hak Kelola Hutan di Flores?",

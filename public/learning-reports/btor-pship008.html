@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="BTOR PSHIP008: Penyelarasan Capaian Program dan MoV Logframe Project Darwin Extra bersama AKAR Global Inisiatif, Bengkulu, 4–5 Agustus 2026.">
+<title>BTOR PSHIP008 · Penyelarasan Capaian Program bersama AKAR Global Inisiatif</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#004B5C;--teal-tint:#DDE9EB;--burgundy:#730A2D;--yellow:#FFB432;--yellow-tint:#FDEBCB;--off:#F7F0EC;--ink:#1A1A1A;--muted:#4F6670;--line:rgba(0,75,92,.14);--a:"btor-pship009/"}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--off);color:var(--ink);font-family:"Instrument Sans","Open Sans","Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.6}
+img{max-width:100%;display:block}
+a{color:var(--teal)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* Hero */
+.hero{position:relative;color:#fff;background:var(--teal) url("btor-pship009/bg-teal-03.jpg") center/cover;overflow:hidden}
+.hero::after{content:"";position:absolute;top:0;right:0;bottom:0;width:72px;background:url("btor-pship009/band-yellow-03.png") repeat-y center/72px auto}
+.hero .wrap{position:relative;z-index:1;padding-top:56px;padding-bottom:72px;padding-right:110px}
+.hero .logo{width:210px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--burgundy);margin:0 0 6px}
+.hero .kicker{color:var(--yellow);margin-top:64px}
+.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.08;letter-spacing:-.02em;margin:10px 0 18px;max-width:900px}
+.hero .lead{font-size:clamp(17px,2vw,20px);color:var(--off);max-width:760px;margin:0 0 26px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px}
+.hero .meta span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--yellow);margin-right:8px;vertical-align:middle}
+
+/* Sticky TOC */
+.toc{position:sticky;top:0;z-index:20;background:rgba(247,240,236,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+.toc a{flex:none;padding:7px 13px;border-radius:999px;font-size:13px;font-weight:600;text-decoration:none;color:var(--teal);border:1px solid var(--line);background:#fff}
+.toc a:hover{background:var(--teal);color:#fff}
+
+/* Sections */
+section.s{position:relative;padding:72px 0}
+section.s::before{content:"";position:absolute;left:0;top:0;bottom:0;width:22px;background:url("btor-pship009/band-teal-03.png") repeat-y center/22px auto;opacity:.9}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.15;letter-spacing:-.015em;color:var(--teal);margin:0 0 28px}
+h3{color:var(--teal);margin:0 0 6px;font-size:19px;line-height:1.3}
+.label{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--burgundy);margin:0 0 4px}
+.grid{display:grid;gap:18px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:#fff;border-radius:14px;padding:22px}
+.card.dark{background:var(--teal);color:#fff}
+.card.dark h3,.card.dark .label{color:var(--yellow)}
+.card.tint{background:var(--teal-tint)}
+.note{background:var(--yellow-tint);border-radius:14px;padding:16px 20px;font-size:15px}
+.note b{color:var(--burgundy)}
+.stat .n{font-size:44px;font-weight:700;line-height:1;color:var(--teal);letter-spacing:-.02em}
+.stat .u{font-weight:700;color:var(--burgundy);margin:8px 0 4px}
+.stat p{margin:0;font-size:14px;color:var(--muted)}
+.facts{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 28px}
+.facts div p{margin:0}
+ul.clean{margin:0;padding-left:20px}
+ul.clean li{margin-bottom:10px}
+.num{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;flex:none}
+.num.burg{background:var(--burgundy)}
+.row{display:flex;gap:14px;align-items:flex-start}
+.two{display:grid;grid-template-columns:1.45fr 1fr;gap:28px;align-items:start}
+.small{font-size:14px;color:var(--muted)}
+
+/* Photo band */
+figure.photo{margin:0;position:relative}
+figure.photo img{width:100%;height:min(62vh,620px);object-fit:cover}
+figure.photo figcaption{position:absolute;left:24px;bottom:18px;max-width:min(560px,calc(100% - 48px));background:rgba(0,75,92,.88);color:#fff;font-size:14px;padding:9px 14px;border-radius:10px}
+
+/* Section divider */
+.divider{background:var(--teal);color:#fff;padding:84px 0;position:relative}
+.divider::before{content:"";position:absolute;left:0;top:0;bottom:0;width:60px;background:url("btor-pship009/band-yellow-03.png") repeat-y center/60px auto}
+.divider .kicker{color:var(--yellow)}
+.divider h2{color:#fff;font-size:clamp(34px,5vw,52px);margin-bottom:12px}
+.divider p{color:var(--off);max-width:680px;margin:0;font-size:18px}
+
+/* People */
+.people p{margin:0 0 12px}
+.people b{display:block}
+.people span{font-size:14px;color:var(--teal)}
+.card.dark.people span{color:var(--off)}
+section.s .wrap{padding-left:48px}
+[id]{scroll-margin-top:64px}
+
+/* Days */
+.day .d{font-size:22px;font-weight:700;color:var(--teal)}
+.day .dt{font-weight:700;color:var(--burgundy);font-size:14px;margin-bottom:8px}
+.day p{margin:0;font-size:15px}
+
+/* Footer */
+.end{background:var(--teal) url("btor-pship009/bg-teal-03.jpg") center/cover;color:#fff;padding:80px 0;position:relative}
+.end .kicker{color:var(--yellow)}
+.end h2{color:#fff;font-size:clamp(30px,4.4vw,46px)}
+.end p{color:var(--off);max-width:760px}
+.end .logo{width:190px;margin-bottom:40px}
+footer.f{padding:18px 0;font-size:13px;color:var(--muted);text-align:center}
+
+@media (max-width:900px){
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .g3,.two{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .g4,.g2{grid-template-columns:1fr}
+  .hero .wrap{padding-right:70px}
+  .hero::after{width:44px;background-size:44px auto}
+  section.s{padding:56px 0}
+  section.s .wrap{padding-left:34px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Tambahan laporan */
+.intro{max-width:760px;margin:-8px 0 28px;font-size:17px}
+.stat .n{font-size:38px;white-space:nowrap}
+.split{display:grid;grid-template-columns:1.15fr 1fr;gap:32px;align-items:center}
+.split.flip .inset{order:2}
+.inset{margin:0}
+.inset img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:14px}
+.inset figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.steps{margin:0;padding-left:22px}
+.steps li{margin-bottom:8px;padding-left:4px}
+.steps li::marker{color:var(--burgundy);font-weight:700}
+.pics .card{padding:0;overflow:hidden}
+.pics img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.pics h3{margin:18px 20px 6px}
+.pics p{margin:0 20px 20px}
+.wide{grid-column:1/-1}
+.quote{margin:40px 0 0;padding-left:22px;border-left:4px solid var(--yellow);font-size:clamp(20px,2.6vw,26px);line-height:1.35;color:var(--teal);font-weight:600}
+.quote cite{display:block;margin-top:10px;font-size:14px;font-style:normal;font-weight:400;color:var(--muted)}
+.tt{margin:30px 0 12px}
+.plan{background:#fff;border-radius:14px;overflow-x:auto}
+.plan table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;line-height:1.45}
+.plan th,.plan td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.plan tr:last-child>*{border-bottom:0}
+.plan thead th{background:var(--teal);color:#fff;font-size:13px}
+.plan tbody th{color:var(--teal);width:22%}
+.plan td{width:26%}
+.plan .no{color:var(--muted)}
+.end a{color:#fff}
+a:focus-visible,.plan:focus-visible{outline:3px solid var(--burgundy);outline-offset:2px}
+@media (max-width:900px){.split{grid-template-columns:1fr;gap:20px}.split.flip .inset{order:0}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<div class="wrap">
+<img class="logo" src="btor-pship009/logo-white.png" alt="Yayasan Planet Indonesia">
+<p class="kicker">Back to Office Report · PSHIP008</p>
+<h1>21 Indikator, Dua Hari, Satu Meja: Seberapa Kuat Bukti di Balik Angka?</h1>
+<p class="lead">Penyelarasan Capaian Program dan MoV Logframe Project Darwin Extra bersama AKAR Global Inisiatif</p>
+<div class="meta"><span>Kota Bengkulu, Bengkulu</span><span>4–5 Agustus 2026</span><span>Tim Penskalaan dan Kemitraan YPI</span></div>
+</div>
+</header>
+
+<nav class="toc" aria-label="Daftar isi">
+<div class="wrap">
+<a href="#ringkasan">Ringkasan</a>
+<a href="#angka">Angka</a>
+<a href="#makna">Di balik angka</a>
+<a href="#cara">Cara kerja</a>
+<a href="#rtl">Tindak lanjut</a>
+<a href="#peserta">Peserta</a>
+</div>
+</nav>
+
+<figure class="photo"><img src="btor-pship008/foto-kerja.jpg" alt="Beberapa orang bekerja dengan laptop mengelilingi meja kayu di ruangan penuh buku" style="object-position:50% 40%"><figcaption>Bekerja bersama di kantor AKAR Global Inisiatif, 4 Agustus 2026</figcaption></figure>
+
+<section class="s" id="ringkasan">
+<div class="wrap">
+<p class="kicker">Ringkasan</p>
+<h2>Setiap angka diberi waktu untuk menjelaskan dirinya</h2>
+<p class="intro">AKAR Global Inisiatif dan YPI menelusuri capaian hampir tiga tahun Project Darwin Extra. Pertanyaannya sederhana: dari mana angka ini berasal, bagaimana menghitungnya, dan di mana buktinya?</p>
+<div class="grid g4"><div class="card stat"><div class="n">21</div><div class="u">indikator ditinjau</div><p>19 di antaranya memuat kontribusi AKAR</p></div><div class="card stat"><div class="n">11</div><div class="u">indikator diklarifikasi</div><p>8 lainnya memerlukan perbaikan atau tindak lanjut</p></div><div class="card stat"><div class="n">10</div><div class="u">bukti lengkap</div><p>8 belum lengkap dan 1 belum tersedia</p></div><div class="card stat"><div class="n">2 hari</div><div class="u">di satu meja</div><p>Hari pertama berlangsung sampai malam</p></div></div>
+<div class="card tint facts"><div><p class="label">Nomor TOR</p><p>PSHIP008</p></div><div><p class="label">Penanggung jawab</p><p>Pramudya Lazuardi</p></div><div><p class="label">Lokasi</p><p>Kantor AKAR Global Inisiatif, Pagar Dewa, Kota Bengkulu</p></div><div><p class="label">Masa yang ditinjau</p><p>Juli 2023–Maret 2026</p></div><div><p class="label">Tanggal laporan</p><p>13 Agustus 2026</p></div></div>
+</div>
+</section>
+
+<section class="s" id="angka" style="padding-top:0">
+<div class="wrap">
+<p class="kicker">Angka yang diperbarui</p>
+<h2>Beberapa capaian ternyata lebih besar setelah dihitung ulang</h2>
+<div class="plan" tabindex="0" role="region" aria-label="Contoh angka sebelum dan sesudah penelusuran"><table><thead><tr><th scope="col">Capaian</th><th scope="col">Tercatat semula</th><th scope="col">Setelah ditelusuri</th></tr></thead><tbody><tr><th scope="row">Wilayah Perhutanan Sosial</th><td>2.117 ha</td><td>3.436 ha</td></tr><tr><th scope="row">Lembaga tata kelola masyarakat</th><td>24</td><td>48</td></tr><tr><th scope="row">Kelompok perempuan</th><td>12</td><td>19</td></tr><tr><th scope="row">Kader Keluarga Sehat</th><td>70</td><td>130</td></tr><tr><th scope="row">Luas wilayah pada indikator 1.3</th><td>12.023 ha</td><td>11.576 ha</td></tr><tr><th scope="row">Layanan kesehatan</th><td>9 desa</td><td>6 titik layanan, dengan definisi yang diperbaiki</td></tr></tbody></table></div>
+<p style="margin:22px 0 0">Perubahan berjalan ke dua arah. Ada yang bertambah karena data lama belum tercatat, ada pula yang berkurang setelah definisinya dirapikan.</p>
+<p class="small" style="margin-top:14px">Angka ini adalah hasil penelusuran sampai 5 Agustus 2026. Sebagian indikator lain masih diperiksa saat laporan ditulis, sehingga belum dimuat di sini.</p>
+</div>
+</section>
+
+<section class="s" id="makna">
+<div class="wrap">
+<p class="kicker">Di balik angka</p>
+<h2>Perempuan memimpin, warga memantau</h2>
+<div class="split flip"><figure class="inset"><img src="btor-pship008/foto-alur.jpg" alt="Seorang peserta memperhatikan bagan alur data di layar proyektor" loading="lazy"><figcaption>Membahas alur data, 4 Agustus 2026</figcaption></figure><div><ul class="clean"><li><b>40% posisi kepemimpinan</b> dalam kelompok yang didampingi dipegang perempuan.</li><li><b>Tiga unit SMART Patrol</b> sudah dibentuk.</li><li><b>Lima peluang</b> peningkatan pendapatan teridentifikasi bersama warga.</li></ul></div></div>
+</div>
+</section>
+
+<section class="s" id="cara" style="padding-top:0">
+<div class="wrap">
+<p class="kicker">Cara kerja</p>
+<h2>Tiga pertanyaan untuk setiap indikator</h2>
+<div class="grid g3"><div class="card"><p class="label">1</p><h3>Apa artinya?</h3><p style="margin:0">Definisi disepakati agar semua orang menghitung hal yang sama.</p></div><div class="card"><p class="label">2</p><h3>Bagaimana menghitungnya?</h3><p style="margin:0">Orang, kelompok, dan luas wilayah diperiksa agar tidak terhitung dua kali.</p></div><div class="card"><p class="label">3</p><h3>Mana buktinya?</h3><p style="margin:0">Dokumen dicocokkan dengan angka, lalu kekurangannya dicatat.</p></div></div>
+<div style="margin-top:18px" class="grid g3"><div class="card day"><div class="d">8 Juni</div><div class="dt">Pertemuan daring</div><p>Pembahasan awal sebelum kunjungan.</p></div><div class="card day"><div class="d">4 Agustus</div><div class="dt">09.00–20.30</div><p>Penelusuran indikator dan sumber data.</p></div><div class="card day"><div class="d">5 Agustus</div><div class="dt">09.00–18.00</div><p>Lanjutan penelusuran dan rencana perbaikan.</p></div></div>
+</div>
+</section>
+
+<figure class="photo"><img src="btor-pship008/foto-malam.jpg" alt="Peserta makan malam di meja kerja yang penuh laptop, buku, dan makanan" loading="lazy" style="object-position:50% 50%"><figcaption>Makan malam di meja yang sama, 4 Agustus 2026</figcaption></figure>
+
+<section class="s" id="rtl">
+<div class="wrap">
+<p class="kicker">Rencana tindak lanjut</p>
+<h2>Melengkapi bukti, lalu merawat kebiasaan</h2>
+<div class="two"><div class="card"><h3>Dokumen yang dilengkapi</h3><ul class="clean"><li>Dokumen lima kelompok perempuan tani</li><li>Rencana kelola Perhutanan Sosial yang sudah diverifikasi</li><li>Data dan laporan SMART Patrol Kepahiang dan Rejang Lebong</li><li>Rencana kerja badan tata kelola</li><li>Bukti pelatihan dan daftar kader</li></ul></div><div class="card tint"><h3>Kebiasaan yang dibangun</h3><ul class="clean"><li>Definisi dan cara hitung menjadi rujukan bersama</li><li>Sumber data dan bukti tersedia saat angka dilaporkan</li><li>SMART Patrol dikoordinasikan secara teknis</li><li>Database diperiksa setiap bulan</li></ul></div></div>
+<p class="small" style="margin-top:14px">Dokumen ditargetkan lengkap pada 31 Agustus 2026. Halaman ini belum memuat hasil sesudah tanggal tersebut.</p>
+</div>
+</section>
+
+<section class="s" id="peserta" style="padding-top:0">
+<div class="wrap">
+<p class="kicker">Peserta</p>
+<h2>Mereka yang duduk di satu meja</h2>
+<div class="grid g2"><div class="card people"><h3 style="margin-bottom:14px">AKAR Global Inisiatif</h3><p><b>Pramasty Ayu Kusdinar</b><span>Manajer Program</span></p><p><b>Sulastri</b><span>Manajer MEL</span></p><p><b>Warman Kudus, Reinaldi, dan Dapot Chandra</b><span>Project Officer</span></p></div><div class="card people dark"><h3 style="margin-bottom:14px">YPI</h3><p><b>Pramudya Lazuardi</b><span>Penskalaan dan Kemitraan</span></p><p><b>Syarifah Apriyanti Nur Hazizah</b><span>Grant Associate</span></p></div></div>
+<div style="margin-top:28px;max-width:520px"><figure class="inset"><img src="btor-pship008/foto-meja.jpg" alt="Beberapa orang bekerja dengan laptop di ruangan berlangit-langit kayu" loading="lazy"><figcaption>Ruang kerja di kantor AKAR, 4 Agustus 2026</figcaption></figure></div>
+</div>
+</section>
+
+<section class="end">
+<div class="wrap">
+<img class="logo" src="btor-pship009/logo-white.png" alt="Yayasan Planet Indonesia">
+<p class="kicker">Penutup</p>
+<h2>Angka yang jujur menghormati kerja warga</h2>
+<p>Kerja masyarakat layak dicatat dengan benar. Bukti yang rapi membuat capaiannya dapat dipercaya dan dipelajari bersama.</p>
+<p>Sumber: BTOR PSHIP008 Penyelarasan Capaian Program dan MoV Logframe Project Darwin Extra, 13 Agustus 2026.</p>
+</div>
+</section>
+<footer class="f">BTOR PSHIP008 · Penyelarasan Capaian Program bersama AKAR Global Inisiatif · Yayasan Planet Indonesia</footer>
+</body>
+</html>

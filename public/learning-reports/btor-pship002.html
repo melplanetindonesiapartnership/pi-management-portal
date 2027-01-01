@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="BTOR PSHIP002: Pertemuan dan Sharing Praktik Baik YPI bersama Mitra Baru, Pontianak dan Dusun Dawar, Bengkayang, Kalimantan Barat, 3–8 Februari 2026.">
+<title>BTOR PSHIP002 · Sharing Praktik Baik bersama Mitra Baru</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#004B5C;--teal-tint:#DDE9EB;--burgundy:#730A2D;--yellow:#FFB432;--yellow-tint:#FDEBCB;--off:#F7F0EC;--ink:#1A1A1A;--muted:#4F6670;--line:rgba(0,75,92,.14);--a:"btor-pship009/"}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--off);color:var(--ink);font-family:"Instrument Sans","Open Sans","Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.6}
+img{max-width:100%;display:block}
+a{color:var(--teal)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* Hero */
+.hero{position:relative;color:#fff;background:var(--teal) url("btor-pship009/bg-teal-03.jpg") center/cover;overflow:hidden}
+.hero::after{content:"";position:absolute;top:0;right:0;bottom:0;width:72px;background:url("btor-pship009/band-yellow-03.png") repeat-y center/72px auto}
+.hero .wrap{position:relative;z-index:1;padding-top:56px;padding-bottom:72px;padding-right:110px}
+.hero .logo{width:210px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--burgundy);margin:0 0 6px}
+.hero .kicker{color:var(--yellow);margin-top:64px}
+.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.08;letter-spacing:-.02em;margin:10px 0 18px;max-width:900px}
+.hero .lead{font-size:clamp(17px,2vw,20px);color:var(--off);max-width:760px;margin:0 0 26px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px}
+.hero .meta span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--yellow);margin-right:8px;vertical-align:middle}
+
+/* Sticky TOC */
+.toc{position:sticky;top:0;z-index:20;background:rgba(247,240,236,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+.toc a{flex:none;padding:7px 13px;border-radius:999px;font-size:13px;font-weight:600;text-decoration:none;color:var(--teal);border:1px solid var(--line);background:#fff}
+.toc a:hover{background:var(--teal);color:#fff}
+
+/* Sections */
+section.s{position:relative;padding:72px 0}
+section.s::before{content:"";position:absolute;left:0;top:0;bottom:0;width:22px;background:url("btor-pship009/band-teal-03.png") repeat-y center/22px auto;opacity:.9}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.15;letter-spacing:-.015em;color:var(--teal);margin:0 0 28px}
+h3{color:var(--teal);margin:0 0 6px;font-size:19px;line-height:1.3}
+.label{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--burgundy);margin:0 0 4px}
+.grid{display:grid;gap:18px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:#fff;border-radius:14px;padding:22px}
+.card.dark{background:var(--teal);color:#fff}
+.card.dark h3,.card.dark .label{color:var(--yellow)}
+.card.tint{background:var(--teal-tint)}
+.note{background:var(--yellow-tint);border-radius:14px;padding:16px 20px;font-size:15px}
+.note b{color:var(--burgundy)}
+.stat .n{font-size:44px;font-weight:700;line-height:1;color:var(--teal);letter-spacing:-.02em}
+.stat .u{font-weight:700;color:var(--burgundy);margin:8px 0 4px}
+.stat p{margin:0;font-size:14px;color:var(--muted)}
+.facts{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 28px}
+.facts div p{margin:0}
+ul.clean{margin:0;padding-left:20px}
+ul.clean li{margin-bottom:10px}
+.num{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;flex:none}
+.num.burg{background:var(--burgundy)}
+.row{display:flex;gap:14px;align-items:flex-start}
+.two{display:grid;grid-template-columns:1.45fr 1fr;gap:28px;align-items:start}
+.small{font-size:14px;color:var(--muted)}
+
+/* Photo band */
+figure.photo{margin:0;position:relative}
+figure.photo img{width:100%;height:min(62vh,620px);object-fit:cover}
+figure.photo figcaption{position:absolute;left:24px;bottom:18px;max-width:min(560px,calc(100% - 48px));background:rgba(0,75,92,.88);color:#fff;font-size:14px;padding:9px 14px;border-radius:10px}
+
+/* Section divider */
+.divider{background:var(--teal);color:#fff;padding:84px 0;position:relative}
+.divider::before{content:"";position:absolute;left:0;top:0;bottom:0;width:60px;background:url("btor-pship009/band-yellow-03.png") repeat-y center/60px auto}
+.divider .kicker{color:var(--yellow)}
+.divider h2{color:#fff;font-size:clamp(34px,5vw,52px);margin-bottom:12px}
+.divider p{color:var(--off);max-width:680px;margin:0;font-size:18px}
+
+/* People */
+.people p{margin:0 0 12px}
+.people b{display:block}
+.people span{font-size:14px;color:var(--teal)}
+.card.dark.people span{color:var(--off)}
+section.s .wrap{padding-left:48px}
+[id]{scroll-margin-top:64px}
+
+/* Days */
+.day .d{font-size:22px;font-weight:700;color:var(--teal)}
+.day .dt{font-weight:700;color:var(--burgundy);font-size:14px;margin-bottom:8px}
+.day p{margin:0;font-size:15px}
+
+/* Footer */
+.end{background:var(--teal) url("btor-pship009/bg-teal-03.jpg") center/cover;color:#fff;padding:80px 0;position:relative}
+.end .kicker{color:var(--yellow)}
+.end h2{color:#fff;font-size:clamp(30px,4.4vw,46px)}
+.end p{color:var(--off);max-width:760px}
+.end .logo{width:190px;margin-bottom:40px}
+footer.f{padding:18px 0;font-size:13px;color:var(--muted);text-align:center}
+
+@media (max-width:900px){
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .g3,.two{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .g4,.g2{grid-template-columns:1fr}
+  .hero .wrap{padding-right:70px}
+  .hero::after{width:44px;background-size:44px auto}
+  section.s{padding:56px 0}
+  section.s .wrap{padding-left:34px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Tambahan laporan */
+.intro{max-width:760px;margin:-8px 0 28px;font-size:17px}
+.stat .n{font-size:38px;white-space:nowrap}
+.split{display:grid;grid-template-columns:1.15fr 1fr;gap:32px;align-items:center}
+.split.flip .inset{order:2}
+.inset{margin:0}
+.inset img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:14px}
+.inset figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.steps{margin:0;padding-left:22px}
+.steps li{margin-bottom:8px;padding-left:4px}
+.steps li::marker{color:var(--burgundy);font-weight:700}
+.pics .card{padding:0;overflow:hidden}
+.pics img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.pics h3{margin:18px 20px 6px}
+.pics p{margin:0 20px 20px}
+.wide{grid-column:1/-1}
+.quote{margin:40px 0 0;padding-left:22px;border-left:4px solid var(--yellow);font-size:clamp(20px,2.6vw,26px);line-height:1.35;color:var(--teal);font-weight:600}
+.quote cite{display:block;margin-top:10px;font-size:14px;font-style:normal;font-weight:400;color:var(--muted)}
+.tt{margin:30px 0 12px}
+.plan{background:#fff;border-radius:14px;overflow-x:auto}
+.plan table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;line-height:1.45}
+.plan th,.plan td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.plan tr:last-child>*{border-bottom:0}
+.plan thead th{background:var(--teal);color:#fff;font-size:13px}
+.plan tbody th{color:var(--teal);width:22%}
+.plan td{width:26%}
+.plan .no{color:var(--muted)}
+.end a{color:#fff}
+a:focus-visible,.plan:focus-visible{outline:3px solid var(--burgundy);outline-offset:2px}
+@media (max-width:900px){.split{grid-template-columns:1fr;gap:20px}.split.flip .inset{order:0}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<div class="wrap">
+<img class="logo" src="btor-pship009/logo-white.png" alt="Yayasan Planet Indonesia">
+<p class="kicker">Back to Office Report · PSHIP002</p>
+<h1>Apa yang Tersisa Ketika Pendamping Pergi? Sembilan Orang Mencari Jawabannya di Dusun Dawar</h1>
+<p class="lead">Pertemuan dan Sharing Praktik Baik Yayasan Planet Indonesia bersama Mitra Baru</p>
+<div class="meta"><span>Pontianak dan Bengkayang, Kalimantan Barat</span><span>3–8 Februari 2026</span><span>Tim Penskalaan dan Kemitraan YPI</span></div>
+</div>
+</header>
+
+<nav class="toc" aria-label="Daftar isi">
+<div class="wrap">
+<a href="#ringkasan">Ringkasan</a>
+<a href="#model">Model inti</a>
+<a href="#dawar">Dusun Dawar</a>
+<a href="#dana">Dana Ketahanan</a>
+<a href="#mel">MEL dan SMART Patrol</a>
+<a href="#rtl">Rencana tindak lanjut</a>
+<a href="#peserta">Peserta</a>
+</div>
+</nav>
+
+<section class="s" id="ringkasan">
+<div class="wrap">
+<p class="kicker">Ringkasan</p>
+<h2>Sebelum menyusun rencana, mitra baru melihat dulu cara kerjanya</h2>
+<p class="intro">Enam lembaga yang baru bermitra dengan YPI bertemu pada awal Februari 2026. Mereka membahas cara kerja bersama di Pontianak, lalu belajar langsung dari warga Dusun Dawar yang mengelola lembaganya sendiri.</p>
+<div class="grid g4"><div class="card stat"><div class="n">9</div><div class="u">peserta</div><p>Dari enam lembaga mitra baru</p></div><div class="card stat"><div class="n">6</div><div class="u">hari</div><p>Dua hari di Pontianak, lalu tinggal bersama warga Dawar</p></div><div class="card stat"><div class="n">4</div><div class="u">model inti</div><p>Hak dan akses, tata kelola, pengelolaan, penghidupan</p></div><div class="card stat"><div class="n">3</div><div class="u">tema bantuan teknis</div><p>Dana Ketahanan, MEL, dan SMART Patrol</p></div></div>
+<div class="card tint facts"><div><p class="label">Nomor TOR</p><p>PSHIP002</p></div><div><p class="label">Penanggung jawab</p><p>Pramudya Lazuardi</p></div><div><p class="label">Lokasi</p><p>Hotel Avara Gajah Mada, Pontianak, dan Dusun Dawar, Desa Pisak</p></div><div><p class="label">Tuan rumah</p><p>PUMK Sinar Nyiut Berkarya</p></div><div><p class="label">Tanggal laporan</p><p>25 Februari 2026</p></div></div>
+</div>
+</section>
+
+<section class="s" id="model" style="padding-top:0">
+<div class="wrap">
+<p class="kicker">Empat model inti</p>
+<h2>Empat bagian yang tidak bisa berdiri sendiri</h2>
+<div class="grid g2"><div class="card"><p class="label">Hak dan akses</p><h3>Dasar hukumnya</h3><p style="margin:0">Hak atas wilayah memberi kepastian. Tanpa wadah untuk mengambil keputusan, hak itu rapuh.</p></div><div class="card"><p class="label">Tata kelola inklusif</p><h3>Rumah keputusannya</h3><p style="margin:0">Warga memerlukan tempat untuk bersepakat. Tanpa kemampuan teknis, kesepakatan itu sulit dijalankan.</p></div><div class="card"><p class="label">Pengelolaan partisipatif</p><h3>Kerja hariannya</h3><p style="margin:0">Warga memantau dan merawat wilayahnya. Tanpa sumber dana sendiri, kerja ini berhenti bersama proyek.</p></div><div class="card"><p class="label">Penghidupan regeneratif</p><h3>Tenaganya</h3><p style="margin:0">Ekonomi yang menjaga alam memberi lembaga warga alasan dan biaya untuk terus berjalan.</p></div></div>
+<div class="note" style="margin-top:18px"><b>Mengapa perlu rumah keputusan?</b> Tanpa lembaga yang disepakati bersama, program bergantung pada orang tertentu. Ketika orang itu pergi, program ikut berhenti. Di YPI, peran ini dijalankan oleh Pelayanan Usaha Masyarakat Konservasi (PUMK).</div>
+</div>
+</section>
+
+<section class="s" id="dawar">
+<div class="wrap">
+<p class="kicker">Belajar di Dusun Dawar</p>
+<h2>Warga menjadi pengajar, mitra menjadi tamu</h2>
+<p class="intro">Dusun Dawar berada di Desa Pisak, Kecamatan Tujuh Belas, Kabupaten Bengkayang. Pertemuan dengan warga menjadi bagian yang menjawab pertanyaan pada judul laporan ini: yang tersisa adalah lembaga, aturan, dan kebiasaan yang dikelola warga sendiri.</p>
+<div class="grid g3"><div class="card day"><div class="d">6 Feb</div><div class="dt">Malam silaturahmi</div><p>Peserta tiba dan berkenalan dengan warga serta pengurus PUMK Sinar Nyiut Berkarya.</p></div><div class="card day"><div class="d">7 Feb</div><div class="dt">Dialog dan pengamatan</div><p>Warga menjelaskan cara lembaganya berjalan, pengelolaan Dana Ketahanan, serta perlindungan dan pengawasan wilayah.</p></div><div class="card day"><div class="d">8 Feb</div><div class="dt">Kembali</div><p>Peserta membawa catatan untuk pertemuan tahunan kemitraan pada 9–10 Februari.</p></div></div>
+<div class="note" style="margin-top:18px"><b>Rencana berubah karena banjir bandang.</b> Lokasi awal di Sekadau dipindahkan ke Dawar karena banjir bandang di sekitar lokasi. Waktunya pun disesuaikan dengan musim panen warga.</div>
+</div>
+</section>
+
+<section class="s" id="dana" style="padding-top:0">
+<div class="wrap">
+<p class="kicker">Dana Ketahanan</p>
+<h2>Dimulai dari uang yang sudah beredar di kampung</h2>
+<p class="intro">Dana Ketahanan tidak dimulai dengan memaksakan usaha baru. Tujuannya membuka layanan keuangan yang dapat dijangkau dan dikelola anggota.</p>
+<div class="two"><div class="card"><h3>Yang dicari warga</h3><ul class="clean"><li>Akses modal dengan aturan sederhana</li><li>Tempat menabung yang aman</li><li>Dana darurat</li><li>Pengelolaan di tangan anggota sendiri</li></ul></div><div class="card tint"><h3>Yang membuatnya bertahan</h3><ul class="clean"><li>Setoran yang luwes mengikuti musim</li><li>Pembukuan yang dipelajari bertahap</li><li>Aturan pengembalian yang jelas</li><li>Pemeriksaan berkala dan terbuka</li></ul></div></div>
+<p style="margin:22px 0 0">Sumber dananya dapat berasal dari simpan pinjam dan iuran anggota, lalu diperkuat dana bergulir atau dana kolektif dari YPI. Kesulitan yang paling sering muncul adalah disiplin setoran, kesalahan pencatatan, dan ketergantungan pada fasilitator.</p>
+</div>
+</section>
+
+<section class="s" id="mel" style="padding-top:0">
+<div class="wrap">
+<p class="kicker">MEL dan SMART Patrol</p>
+<h2>Angka yang berubah perlu meninggalkan catatan</h2>
+<div class="grid g3"><div class="card"><p class="label">Arah</p><h3>Logframe menentukan tujuan</h3><p style="margin:0">Monitoring, evaluasi, dan pembelajaran (MEL) memeriksa apakah tujuan itu tercapai dan apa yang perlu diperbaiki.</p></div><div class="card"><p class="label">Alur data</p><h3>Tiga tingkat database</h3><p style="margin:0">Data mentah dari wilayah, data bersih per program, lalu data utama untuk ditampilkan.</p></div><div class="card"><p class="label">Kebiasaan</p><h3>Simpan bukti sejak awal</h3><p style="margin:0">Gunakan definisi yang sama, catat alasan ketika angka berubah, dan simpan bukti sebagai bagian dari kerja harian.</p></div></div>
+<p style="margin:22px 0 0">SMART Patrol dibahas sebagai cara warga mencatat temuan patroli dan menindaklanjutinya. Alur minimum yang disarankan mencakup patroli, pencatatan, dan tindak lanjut temuan.</p>
+</div>
+</section>
+
+<section class="s" id="rtl">
+<div class="wrap">
+<p class="kicker">Rencana tindak lanjut</p>
+<h2>Mulai dari pemetaan, bukan dari modul</h2>
+<div class="plan" tabindex="0" role="region" aria-label="Keluaran minimum per tema"><table><thead><tr><th scope="col">Tema</th><th scope="col">Yang perlu siap dipakai</th></tr></thead><tbody><tr><th scope="row">Dana Ketahanan</th><td>Alur, aturan main, dan pembukuan</td></tr><tr><th scope="row">MEL</th><td>Indikator inti, bukti minimum, dan jadwal pengisian tracker</td></tr><tr><th scope="row">SMART Patrol</th><td>Alur patroli, pencatatan, dan tindak lanjut temuan</td></tr></tbody></table></div>
+<p style="margin:22px 0 0">Setiap lembaga akan dipetakan kebutuhannya, kemudian jadwal dukungan disusun dengan contoh rencana kerja tiga bulan. Laporan menyarankan latihan berbasis praktik dan sesi persiapan sebelum dukungan dimulai.</p>
+<p class="small" style="margin-top:14px">Kegiatan ini tidak mengukur pengetahuan peserta sebelum dan sesudahnya. Laporan mencatat bahwa titik awal tiap lembaga sangat beragam.</p>
+</div>
+</section>
+
+<section class="s" id="peserta" style="padding-top:0">
+<div class="wrap">
+<p class="kicker">Peserta</p>
+<h2>Sembilan orang dari enam lembaga</h2>
+<div class="grid g3"><div class="card people"><h3 style="margin-bottom:14px">Papua dan Maluku Utara</h3><p><b>Piter Roki Alosius</b><span>Mitra BUMMA–YMMM</span></p><p><b>Ranum Mansawan</b><span>Yayasan Menoken Membumi Membumma (YMMM)</span></p><p><b>Jefferson Tasik</b><span>Yayasan Fala Lamo</span></p></div><div class="card people"><h3 style="margin-bottom:14px">Mentawai dan Kalimantan Utara</h3><p><b>Rifai dan Sandang Paruhum</b><span>Yayasan Citra Mandiri Mentawai (YCMM)</span></p><p><b>Doni Tiaka dan Dede Wahyudi</b><span>Yayasan Pionir Bulungan</span></p></div><div class="card people dark"><h3 style="margin-bottom:14px">Sulawesi</h3><p><b>Martje Leninda dan Syahrun Latjupa</b><span>Perkumpulan Bantaya</span></p></div></div>
+</div>
+</section>
+
+<section class="end">
+<div class="wrap">
+<img class="logo" src="btor-pship009/logo-white.png" alt="Yayasan Planet Indonesia">
+<p class="kicker">Penutup</p>
+<h2>Pendamping boleh pergi, lembaga warga tetap bekerja</h2>
+<p>Setiap lembaga pulang dengan pertanyaan yang sama untuk kampung dampingannya: di mana keputusan dibuat, dan siapa yang menjaganya?</p>
+<p>Sumber: BTOR PSHIP002 Pertemuan dan Sharing Praktik Baik YPI bersama Mitra Baru, 25 Februari 2026.</p>
+</div>
+</section>
+<footer class="f">BTOR PSHIP002 · Sharing Praktik Baik bersama Mitra Baru · Yayasan Planet Indonesia</footer>
+</body>
+</html>
