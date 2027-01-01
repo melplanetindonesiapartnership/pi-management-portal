@@ -30,6 +30,36 @@ type Publication = {
 
 const publications: Publication[] = [
   {
+    id: 8,
+    title:
+      "Empat Desa, 600 Hektare: Apa yang Masih Menahan Hak Kelola Hutan di Flores?",
+    source: "YPI",
+    partner: "",
+    year: 2026,
+    category: "Activity Report",
+    topic: "Community Forestry",
+    description:
+      "BTOR PSHIP012: Penyelarasan Capaian Program dan MoV Logframe Project Trafigura bersama Yayasan Tananua Flores, Ende, Nusa Tenggara Timur, 9–11 Desember 2026.",
+    url: "/learning/reports/btor-pship012-tananua",
+    image: "/learning-reports/btor-pship012-tananua-cover.jpg",
+  },
+
+  {
+    id: 7,
+    title:
+      "144 Patroli, 2.162 Kilometer: Mengapa Bagan Masih Kembali ke Laut Labengki?",
+    source: "YPI",
+    partner: "",
+    year: 2026,
+    category: "Activity Report",
+    topic: "MEL & SMART Patrol",
+    description:
+      "BTOR PSHIP011: Refleksi Capaian dan Penyusunan Rencana Program Lanjutan bersama Toli-Toli Labengki Giant Clam Conservation (TLGC), Konawe, Sulawesi Tenggara, 2–7 Desember 2026.",
+    url: "/learning/reports/btor-pship011-tlgc",
+    image: "/learning-reports/btor-pship011-tlgc-cover.jpg",
+  },
+
+  {
     id: 6,
     title:
       "Dari 93 Menjadi 290 Anggota: Apa yang Dipelajari Huaulu dan Dayak Agabag di Kenyabur?",

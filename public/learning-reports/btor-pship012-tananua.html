@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="BTOR PSHIP012: Penyelarasan Capaian Program dan MoV Logframe Project Trafigura bersama Yayasan Tananua Flores, Ende, Nusa Tenggara Timur, 9–11 Desember 2026.">
+<title>BTOR PSHIP012 · Penyelarasan Capaian Program bersama Yayasan Tananua Flores</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#004B5C;--teal-tint:#DDE9EB;--burgundy:#730A2D;--yellow:#FFB432;--yellow-tint:#FDEBCB;--off:#F7F0EC;--ink:#1A1A1A;--muted:#4F6670;--line:rgba(0,75,92,.14);--a:"btor-pship009/"}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--off);color:var(--ink);font-family:"Instrument Sans","Open Sans","Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.6}
+img{max-width:100%;display:block}
+a{color:var(--teal)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* Hero */
+.hero{position:relative;color:#fff;background:var(--teal) url("btor-pship009/bg-teal-03.jpg") center/cover;overflow:hidden}
+.hero::after{content:"";position:absolute;top:0;right:0;bottom:0;width:72px;background:url("btor-pship009/band-yellow-03.png") repeat-y center/72px auto}
+.hero .wrap{position:relative;z-index:1;padding-top:56px;padding-bottom:72px;padding-right:110px}
+.hero .logo{width:210px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--burgundy);margin:0 0 6px}
+.hero .kicker{color:var(--yellow);margin-top:64px}
+.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.08;letter-spacing:-.02em;margin:10px 0 18px;max-width:900px}
+.hero .lead{font-size:clamp(17px,2vw,20px);color:var(--off);max-width:760px;margin:0 0 26px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px}
+.hero .meta span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--yellow);margin-right:8px;vertical-align:middle}
+
+/* Sticky TOC */
+.toc{position:sticky;top:0;z-index:20;background:rgba(247,240,236,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+.toc a{flex:none;padding:7px 13px;border-radius:999px;font-size:13px;font-weight:600;text-decoration:none;color:var(--teal);border:1px solid var(--line);background:#fff}
+.toc a:hover{background:var(--teal);color:#fff}
+
+/* Sections */
+section.s{position:relative;padding:72px 0}
+section.s::before{content:"";position:absolute;left:0;top:0;bottom:0;width:22px;background:url("btor-pship009/band-teal-03.png") repeat-y center/22px auto;opacity:.9}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.15;letter-spacing:-.015em;color:var(--teal);margin:0 0 28px}
+h3{color:var(--teal);margin:0 0 6px;font-size:19px;line-height:1.3}
+.label{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--burgundy);margin:0 0 4px}
+.grid{display:grid;gap:18px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:#fff;border-radius:14px;padding:22px}
+.card.dark{background:var(--teal);color:#fff}
+.card.dark h3,.card.dark .label{color:var(--yellow)}
+.card.tint{background:var(--teal-tint)}
+.note{background:var(--yellow-tint);border-radius:14px;padding:16px 20px;font-size:15px}
+.note b{color:var(--burgundy)}
+.stat .n{font-size:44px;font-weight:700;line-height:1;color:var(--teal);letter-spacing:-.02em}
+.stat .u{font-weight:700;color:var(--burgundy);margin:8px 0 4px}
+.stat p{margin:0;font-size:14px;color:var(--muted)}
+.facts{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 28px}
+.facts div p{margin:0}
+ul.clean{margin:0;padding-left:20px}
+ul.clean li{margin-bottom:10px}
+.num{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;flex:none}
+.num.burg{background:var(--burgundy)}
+.row{display:flex;gap:14px;align-items:flex-start}
+.two{display:grid;grid-template-columns:1.45fr 1fr;gap:28px;align-items:start}
+.small{font-size:14px;color:var(--muted)}
+
+/* Photo band */
+figure.photo{margin:0;position:relative}
+figure.photo img{width:100%;height:min(62vh,620px);object-fit:cover}
+figure.photo figcaption{position:absolute;left:24px;bottom:18px;max-width:min(560px,calc(100% - 48px));background:rgba(0,75,92,.88);color:#fff;font-size:14px;padding:9px 14px;border-radius:10px}
+
+/* Section divider */
+.divider{background:var(--teal);color:#fff;padding:84px 0;position:relative}
+.divider::before{content:"";position:absolute;left:0;top:0;bottom:0;width:60px;background:url("btor-pship009/band-yellow-03.png") repeat-y center/60px auto}
+.divider .kicker{color:var(--yellow)}
+.divider h2{color:#fff;font-size:clamp(34px,5vw,52px);margin-bottom:12px}
+.divider p{color:var(--off);max-width:680px;margin:0;font-size:18px}
+
+/* People */
+.people p{margin:0 0 12px}
+.people b{display:block}
+.people span{font-size:14px;color:var(--teal)}
+.card.dark.people span{color:var(--off)}
+section.s .wrap{padding-left:48px}
+[id]{scroll-margin-top:64px}
+
+/* Days */
+.day .d{font-size:22px;font-weight:700;color:var(--teal)}
+.day .dt{font-weight:700;color:var(--burgundy);font-size:14px;margin-bottom:8px}
+.day p{margin:0;font-size:15px}
+
+/* Footer */
+.end{background:var(--teal) url("btor-pship009/bg-teal-03.jpg") center/cover;color:#fff;padding:80px 0;position:relative}
+.end .kicker{color:var(--yellow)}
+.end h2{color:#fff;font-size:clamp(30px,4.4vw,46px)}
+.end p{color:var(--off);max-width:760px}
+.end .logo{width:190px;margin-bottom:40px}
+footer.f{padding:18px 0;font-size:13px;color:var(--muted);text-align:center}
+
+@media (max-width:900px){
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .g3,.two{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .g4,.g2{grid-template-columns:1fr}
+  .hero .wrap{padding-right:70px}
+  .hero::after{width:44px;background-size:44px auto}
+  section.s{padding:56px 0}
+  section.s .wrap{padding-left:34px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Tambahan laporan */
+.intro{max-width:760px;margin:-8px 0 28px;font-size:17px}
+.stat .n{font-size:38px;white-space:nowrap}
+.split{display:grid;grid-template-columns:1.15fr 1fr;gap:32px;align-items:center}
+.split.flip .inset{order:2}
+.inset{margin:0}
+.inset img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:14px}
+.inset figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.steps{margin:0;padding-left:22px}
+.steps li{margin-bottom:8px;padding-left:4px}
+.steps li::marker{color:var(--burgundy);font-weight:700}
+.pics .card{padding:0;overflow:hidden}
+.pics img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.pics h3{margin:18px 20px 6px}
+.pics p{margin:0 20px 20px}
+.wide{grid-column:1/-1}
+.quote{margin:40px 0 0;padding-left:22px;border-left:4px solid var(--yellow);font-size:clamp(20px,2.6vw,26px);line-height:1.35;color:var(--teal);font-weight:600}
+.quote cite{display:block;margin-top:10px;font-size:14px;font-style:normal;font-weight:400;color:var(--muted)}
+.tt{margin:30px 0 12px}
+.plan{background:#fff;border-radius:14px;overflow-x:auto}
+.plan table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;line-height:1.45}
+.plan th,.plan td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.plan tr:last-child>*{border-bottom:0}
+.plan thead th{background:var(--teal);color:#fff;font-size:13px}
+.plan tbody th{color:var(--teal);width:22%}
+.plan td{width:26%}
+.plan .no{color:var(--muted)}
+.end a{color:#fff}
+a:focus-visible,.plan:focus-visible{outline:3px solid var(--burgundy);outline-offset:2px}
+@media (max-width:900px){.split{grid-template-columns:1fr;gap:20px}.split.flip .inset{order:0}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="logo" src="btor-pship009/logo-white.png" alt="Yayasan Planet Indonesia">
+    <p class="kicker">Back to Office Report · PSHIP012 · Tananua</p>
+    <h1>Empat Desa, 600 Hektare: Apa yang Masih Menahan Hak Kelola Hutan di Flores?</h1>
+    <p class="lead">Penyelarasan Capaian Program dan MoV Logframe Project Trafigura bersama Yayasan Tananua Flores</p>
+    <div class="meta">
+      <span>Ende Timur, Kabupaten Ende, Nusa Tenggara Timur</span>
+      <span>9–11 Desember 2026</span>
+      <span>Tim Penskalaan dan Kemitraan YPI</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Daftar isi">
+  <div class="wrap">
+    <a href="#ringkasan">Ringkasan</a>
+    <a href="#ps">Perhutanan Sosial</a>
+    <a href="#langkah">Delapan langkah</a>
+    <a href="#prioritas">Tiga prioritas lain</a>
+    <a href="#alat">Alat baru</a>
+    <a href="#pelajaran">Pelajaran</a>
+    <a href="#rtl">Rencana tindak lanjut</a>
+    <a href="#peserta">Peserta dan jadwal</a>
+  </div>
+</nav>
+
+<figure class="photo">
+  <img src="btor-pship012-tananua/foto-hari1.jpg" alt="Tim Tananua dan YPI duduk mengelilingi meja, menyimak seorang peserta berbaju merah yang berbicara">
+  <figcaption>Hari pertama di Kantor Yayasan Tananua Flores, 9 Desember 2026</figcaption>
+</figure>
+
+<section class="s" id="ringkasan">
+  <div class="wrap">
+    <p class="kicker">Ringkasan</p>
+    <h2>Lembaga desa sudah berdiri. Pengakuan hak kelolanya masih diperjuangkan</h2>
+    <p class="intro">Yayasan Tananua Flores mendampingi 14 Lembaga Pengelola Hak Alam dan Hak Masyarakat (LPHAM), yaitu lembaga desa yang menaungi kelompok-kelompok warga. Selama tiga hari, tim Tananua dan YPI menelusuri capaian, membahas hambatan, dan menyusun langkah sampai April 2027.</p>
+    <div class="grid g4">
+      <div class="card stat"><div class="n">14</div><div class="u">LPHAM di 14 desa</div><p>Lembaga desa yang mengurus hak alam dan hak warga</p></div>
+      <div class="card stat"><div class="n">53</div><div class="u">petani penggerak</div><p>Sudah menerapkan pertanian organik</p></div>
+      <div class="card stat"><div class="n">10.000 ha</div><div class="u">peta sasaran patroli</div><p>Peta acuan pertama untuk 14 desa</p></div>
+      <div class="card stat"><div class="n">36</div><div class="u">kegiatan lanjutan</div><p>Desember 2026–April 2027</p></div>
+    </div>
+    <div class="card tint facts">
+      <div><p class="label">Nomor TOR</p><p>PSHIP012</p></div>
+      <div><p class="label">Penanggung jawab</p><p>Dhyar Prayoga Rudianto</p></div>
+      <div><p class="label">Lokasi</p><p>Kantor Yayasan Tananua Flores, Kelurahan Mautapaga, Ende Timur</p></div>
+      <div><p class="label">Program</p><p>Peningkatan Hak Alam dan Hak Warga</p></div>
+      <div><p class="label">Tanggal laporan</p><p>18 Desember 2026</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="ps" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker">Fokus utama · Perhutanan Sosial</p>
+    <h2>Targetnya 600 hektare. Saat ini masih 0, dan ini sebabnya</h2>
+    <div class="split">
+      <figure class="inset"><img src="btor-pship012-tananua/foto-layar.jpg" alt="Dua anggota tim Tananua memperhatikan tabel capaian Perhutanan Sosial di layar" loading="lazy"><figcaption>Membahas capaian Perhutanan Sosial, 10 Desember 2026</figcaption></figure>
+      <div>
+        <p style="margin-top:0">Luas Perhutanan Sosial baru dihitung setelah surat keputusan (SK) terbit. Untuk sampai ke sana, tiga hal masih harus dijawab:</p>
+        <ul class="clean">
+          <li><b>Batas wilayah.</b> Wilayah usulan belum dipetakan, sehingga luas per desa belum diketahui.</li>
+          <li><b>Status kawasan.</b> Status kawasan yang diusulkan belum jelas.</li>
+          <li><b>Verifikasi teknis.</b> Pemeriksaan bersama Kesatuan Pengelolaan Hutan (KPH) belum berjalan. Lahannya curam dan jauh.</li>
+        </ul>
+        <p style="margin-bottom:0">Usulan Hutan Kemasyarakatan (HKm) yang sedang berjalan mencakup 3 desa seluas 325 ha. Sumber angka ini masih dipastikan.</p>
+      </div>
+    </div>
+    <h3 class="tt">Posisi setiap desa</h3>
+    <div class="plan" tabindex="0" role="region" aria-label="Posisi pengusulan Perhutanan Sosial per desa"><table>
+      <thead><tr><th scope="col">Desa</th><th scope="col">Posisi sekarang</th><th scope="col">Langkah berikutnya</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Tonggopapa dan Detubela</th><td>Usulan HKm sudah diajukan</td><td>Pemetaan tata batas bersama KPH, lalu pemetaan wilayah kelola pada Januari 2027</td></tr>
+        <tr><th scope="row">Wolooja</th><td>Usulan HKm sudah diajukan</td><td class="no">Belum tercantum dalam rencana tindak lanjut</td></tr>
+        <tr><th scope="row">Tiwusora dan Liselande</th><td>Hasil sosialisasi dan diskusi kelompok disepakati desa, dokumen sedang disiapkan</td><td>Pemetaan pada Januari 2027, lalu pengajuan berkas</td></tr>
+        <tr><th scope="row">Numba dan Wologai Dua</th><td>Belum ada usulan</td><td>Sosialisasi awal pada Januari 2027</td></tr>
+      </tbody></table></div>
+    <div class="note" style="margin-top:18px"><b>Dukungan mulai datang.</b> Setelah kunjungan, tim Tananua melaporkan pertemuan dengan seorang anggota DPRD Provinsi NTT yang siap memfasilitasi pengusulan. Pertemuan belajar dengan AKAR Global Inisiatif juga dijadwalkan.</div>
+  </div>
+</section>
+
+<section class="s" id="langkah" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker">Jalan menuju pengajuan</p>
+    <h2>Peta dulu, berkas kemudian</h2>
+    <p class="intro">Langkah ini difokuskan pada Desa Tonggopapa, Detubela, Tiwusora, dan Liselande. Benyamin Gosi, Koordinator Program Tananua, memimpin seluruhnya; langkah pertama dikerjakan bersama YPI.</p>
+    <div class="plan" tabindex="0" role="region" aria-label="Delapan langkah pengusulan Perhutanan Sosial"><table>
+      <thead><tr><th scope="col">Langkah</th><th scope="col">Jadwal</th><th scope="col">Hasil</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1. Memastikan data awal dan status kawasan</th><td>Desember 2026</td><td>Penjelasan tertulis dan data peta bila sudah ada</td></tr>
+        <tr><th scope="row">2. Menyepakati tata batas dan verifikasi teknis bersama KPH</th><td>Desember 2026</td><td>Catatan kesepakatan</td></tr>
+        <tr><th scope="row">3. Belajar pengusulan HKm dari AKAR Global Inisiatif</th><td>Desember 2026</td><td>Catatan mentoring</td></tr>
+        <tr><th scope="row">4. Sosialisasi awal di Tiwusora, Liselande, Wologai Dua, dan Numba</th><td>Minggu II–III Januari 2027</td><td>Laporan kegiatan</td></tr>
+        <tr><th scope="row">5. Memetakan wilayah usulan empat desa</th><td>Minggu II–III Januari 2027</td><td>Peta wilayah kelola dan luas per desa</td></tr>
+        <tr><th scope="row">6. Berkonsultasi dengan balai yang membidangi Perhutanan Sosial</th><td>Minggu IV Januari 2027</td><td>Catatan konsultasi</td></tr>
+        <tr><th scope="row">7. Melengkapi dan memeriksa berkas</th><td>Setelah pemetaan selesai</td><td>Berkas lengkap empat desa</td></tr>
+        <tr><th scope="row">8. Mengajukan berkas ke kementerian</th><td>Minggu I Februari 2027, bila langkah 2, 5, dan 7 selesai</td><td>Nomor register berkas</td></tr>
+      </tbody></table></div>
+    <p class="small" style="margin-top:14px">Pelaksanaan langkah 1–3 masih perlu dikonfirmasi saat BTOR ditulis. Target 600 ha sampai Mei 2027 berisiko tinggi tidak tercapai karena SK baru dapat terbit setelah verifikasi teknis.</p>
+  </div>
+</section>
+
+<figure class="photo">
+  <img src="btor-pship012-tananua/foto-hari2.jpg" alt="Staf Tananua berdiskusi mengelilingi meja dengan laptop, buku catatan, dan sepiring mangga" loading="lazy">
+  <figcaption>Hari kedua, diskusi ditemani mangga, 10 Desember 2026</figcaption>
+</figure>
+
+<section class="s" id="prioritas">
+  <div class="wrap">
+    <p class="kicker">Tiga prioritas lain</p>
+    <h2>Kerja yang sudah berjalan perlu terlihat dalam catatan</h2>
+    <div class="grid g3">
+      <div class="card"><p class="label">Partisipasi perempuan</p><h3>45,31% dari target 50%</h3><p>343 dari 757 orang, setelah nama ganda dikeluarkan. Peserta program kesehatan belum dihitung.</p><p style="margin:0">PKK dan Dasawisma akan dirangkul sebagai kelompok kerja perempuan di bawah LPHAM di 14 desa.</p></div>
+      <div class="card"><p class="label">Dana Ketahanan</p><h3>35 dari 680 orang</h3><p>Ini jumlah yang sudah didukung daftar peminjam. Kelompok Usaha Bersama Simpan Pinjam (UBSP) di luar LPHAM belum masuk hitungan.</p><p style="margin:0">Pendataan UBSP dilakukan di 10 desa pada Januari–April 2027.</p></div>
+      <div class="card"><p class="label">Kunjungan kader kesehatan</p><h3>0 dari 630 keluarga tercatat</h3><p>Menurut Tananua, kunjungan sudah berjalan dan logbook mulai diisi. Yang belum ada adalah catatannya.</p><p style="margin:0">Logbook dilengkapi pada Januari 2027, lalu 96 kader di 14 desa mengikuti latihan tematik.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="alat" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker">Alat baru</p>
+    <h2>Dari kumpulan data menjadi alat kerja</h2>
+    <div class="grid g2">
+      <div class="card">
+        <p class="label">Pertanian</p>
+        <h3>Alat hitung hasil panen</h3>
+        <p>Data panen sudah dikumpulkan Tananua, tetapi harvest rate belum pernah dihitung. Kini formulir KoboToolbox terhubung langsung ke spreadsheet.</p>
+        <p style="margin:0">Data 53 petani penggerak akan menjadi sampel pertama. Alat ini belum diuji dengan data petani.</p>
+      </div>
+      <div class="card">
+        <p class="label">SMART Patrol</p>
+        <h3>Peta grid patroli 10.000 ha</h3>
+        <p>Peta memprioritaskan hutan konservasi dan hutan lindung, mata air bersih, dan lokasi yang mengalami deforestasi berulang setiap tahun.</p>
+        <p style="margin:0">Sejauh ini 1.150 ha tercatat dipatroli, sekitar 11,5% dari sasaran baru. Kemungkinan grid yang terhitung ganda masih diperiksa.</p>
+      </div>
+    </div>
+    <div class="note" style="margin-top:18px"><b>YPI juga belajar.</b> Cara Tananua memupuk dengan sistem lubang tanam, memakai bokashi, pupuk hijau, dan pupuk kandang, dapat menjadi bahan belajar bagi program pertanian YPI.</div>
+  </div>
+</section>
+
+<section class="s" id="pelajaran" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker">Pelajaran</p>
+    <h2>Empat hal yang dibawa pulang</h2>
+    <div class="split flip">
+      <figure class="inset"><img src="btor-pship012-tananua/foto-diskusi.jpg" alt="Anggota tim Tananua berbicara sambil menunjuk, rekan-rekannya menyimak" loading="lazy"><figcaption>Tim Tananua berbagi pengalaman dari desa, 10 Desember 2026</figcaption></figure>
+      <ul class="clean">
+        <li><b>Kelompok perlu tumbuh bertahap.</b> Menurut Tananua, kelompok di desa mudah pecah ketika bantuan dari luar datang.</li>
+        <li><b>Ruang bagi perempuan perlu dirancang.</b> Kegiatan pertanian lebih banyak diikuti laki-laki, sedangkan perempuan lebih aktif di kelompok ekonomi.</li>
+        <li><b>Aturan desa bergantung pada kehadiran.</b> Aturan adat perlindungan mata air disepakati di 9 desa dan Perdes di 6 desa. Selebihnya tertahan, antara lain karena anggota BPD tidak tinggal di desa.</li>
+        <li><b>Satu angka untuk satu indikator.</b> Orang dihitung sekali, dan hasil baru diklaim setelah buktinya ada. YPI perlu menyiapkan panduan cara hitung untuk semua mitra.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="rtl" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker">Rencana tindak lanjut</p>
+    <h2>Bulan demi bulan sampai April 2027</h2>
+    <div class="grid g3">
+      <div class="card day"><div class="d">Desember</div><div class="dt">2026</div><p>Koordinasi dengan KPH dan balai Perhutanan Sosial, mentoring bersama AKAR Global Inisiatif.</p></div>
+      <div class="card day"><div class="d">Januari</div><div class="dt">2027</div><p>Logbook kader, pemetaan empat desa, draf RPSDAA, dan peta jalan kemandirian LPHAM.</p></div>
+      <div class="card day"><div class="d">Februari</div><div class="dt">2027</div><p>Pengajuan berkas ke kementerian, MoU dengan KPH dan Balai Taman Nasional Kelimutu, serta rencana kerja kader.</p></div>
+      <div class="card day"><div class="d">Maret</div><div class="dt">2027</div><p>Pendataan kelompok UBSP.</p></div>
+      <div class="card day"><div class="d">April</div><div class="dt">2027</div><p>Penyaluran Dana Ketahanan ke 14 LPHAM dan penyusunan laporan berikutnya.</p></div>
+      <div class="card tint day"><div class="d">2 minggu sekali</div><div class="dt">Check-in daring</div><p>Tananua dan YPI memeriksa kemajuan berdasarkan bukti yang sudah diunggah.</p></div>
+    </div>
+    <p style="margin:22px 0 0">MoU dengan KPH dan Balai Taman Nasional Kelimutu juga menjadi dasar pengelolaan bersama (co-management). Luas 3.480 ha yang diusulkan masih berupa target awal dan perlu dipetakan bersama masyarakat.</p>
+  </div>
+</section>
+
+<figure class="photo">
+  <img src="btor-pship012-tananua/foto-bersama.jpg" alt="Tim Tananua Flores dan YPI berfoto bersama sambil tersenyum di depan kantor" loading="lazy" style="object-position:50% 30%">
+  <figcaption>Tim Tananua Flores dan YPI, 10 Desember 2026</figcaption>
+</figure>
+
+<section class="s" id="peserta">
+  <div class="wrap">
+    <p class="kicker">Peserta</p>
+    <h2>Enam belas orang di satu meja</h2>
+    <div class="grid g3">
+      <div class="card people">
+        <h3 style="margin-bottom:14px">Tananua Flores</h3>
+        <p><b>Halimah Tul Adyah</b><span>Direktur</span></p>
+        <p><b>Heribertus Se</b><span>Manager Program</span></p>
+        <p><b>Benyamin Gosi</b><span>Koordinator Program</span></p>
+        <p style="margin:0"><b>Hermanus N. Lion</b><span>Staf MEL</span></p>
+      </div>
+      <div class="card people">
+        <h3 style="margin-bottom:14px">Staf lapangan Tananua</h3>
+        <p style="margin:0">Kristofonus Wara, Maxisius P.A. Sando, Yuvanus S.P. Rego, Helena Kristiani Mbere, Amandus Parluhi Radon, Maurus D.S. Falko, Oskar Nanga Mai, Eusabius Pati Lero, Arnoldus Rada Mage, dan Maria S.Y. Wawo</p>
+      </div>
+      <div class="card dark people">
+        <h3 style="margin-bottom:14px">YPI</h3>
+        <p><b>Pramudya Lazuardi</b><span>Scaling &amp; Partnership Manager</span></p>
+        <p style="margin:0"><b>Dhyar Prayoga Rudianto</b><span>MEL Partnership Supervisor</span></p>
+      </div>
+    </div>
+    <h3 class="tt">Realisasi jadwal</h3>
+    <div class="grid g3">
+      <div class="card day"><div class="d">9 Des</div><div class="dt">Hari pertama</div><p>Hasil tinjauan, umpan balik Tananua, dan pembahasan Komponen 1–3.</p></div>
+      <div class="card day"><div class="d">10 Des</div><div class="dt">Hari kedua</div><p>Lanjutan Komponen 3, Komponen 4–5, dan rencana tindak lanjut.</p></div>
+      <div class="card day"><div class="d">11 Des</div><div class="dt">Hari ketiga</div><p>Coaching perhitungan hasil panen dan peta grid SMART Patrol.</p></div>
+    </div>
+    <p class="small" style="margin-top:14px">Tim YPI tiba dari Konawe pada 8 Desember dan kembali ke Pontianak pada 12 Desember 2026.</p>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <img class="logo" src="btor-pship009/logo-white.png" alt="Yayasan Planet Indonesia">
+    <p class="kicker">Penutup</p>
+    <h2>Hak kelola dimulai dari batas yang disepakati bersama</h2>
+    <p>Empat desa, satu peta untuk masing-masing, dan kesepakatan dengan KPH. Itulah pekerjaan yang didahulukan pada awal 2027.</p>
+    <p>Sumber: BTOR PSHIP012 Penyelarasan Capaian Program dan MoV Logframe Project Trafigura, 18 Desember 2026.</p>
+  </div>
+</section>
+<footer class="f">BTOR PSHIP012 · Penyelarasan Capaian Program bersama Yayasan Tananua Flores · Yayasan Planet Indonesia</footer>
+</body>
+</html>

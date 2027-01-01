@@ -62,6 +62,26 @@ const reports: ReportConfig[] = [
       "BTOR PSHIP012: Kunjungan Pembelajaran Antar-Masyarakat dari wilayah kerja Yayasan Pionir dan Konservasi Kakatua Indonesia (KKI) ke Desa Kenyabur, Ketapang, 21–28 November 2026.",
     htmlPath: "/learning-reports/btor-pship012.html",
   },
+
+  {
+    slug: "btor-pship012-tananua",
+    title:
+      "Empat Desa, 600 Hektare: Apa yang Masih Menahan Hak Kelola Hutan di Flores?",
+    category: "Activity Report",
+    description:
+      "BTOR PSHIP012: Penyelarasan Capaian Program dan MoV Logframe Project Trafigura bersama Yayasan Tananua Flores, Ende, Nusa Tenggara Timur, 9–11 Desember 2026.",
+    htmlPath: "/learning-reports/btor-pship012-tananua.html",
+  },
+
+  {
+    slug: "btor-pship011-tlgc",
+    title:
+      "144 Patroli, 2.162 Kilometer: Mengapa Bagan Masih Kembali ke Laut Labengki?",
+    category: "Activity Report",
+    description:
+      "BTOR PSHIP011: Refleksi Capaian dan Penyusunan Rencana Program Lanjutan bersama Toli-Toli Labengki Giant Clam Conservation (TLGC), Konawe, Sulawesi Tenggara, 2–7 Desember 2026.",
+    htmlPath: "/learning-reports/btor-pship011-tlgc.html",
+  },
 ];
 
 export default function LearningReportPage() {

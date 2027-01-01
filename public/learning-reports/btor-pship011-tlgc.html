@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="BTOR PSHIP011: Refleksi Capaian dan Penyusunan Rencana Program Lanjutan bersama Toli-Toli Labengki Giant Clam Conservation (TLGC), Konawe, Sulawesi Tenggara, 2–7 Desember 2026.">
+<title>BTOR PSHIP011 · Refleksi Capaian dan Rencana Program Lanjutan bersama TLGC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#004B5C;--teal-tint:#DDE9EB;--burgundy:#730A2D;--yellow:#FFB432;--yellow-tint:#FDEBCB;--off:#F7F0EC;--ink:#1A1A1A;--muted:#4F6670;--line:rgba(0,75,92,.14);--a:"btor-pship009/"}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--off);color:var(--ink);font-family:"Instrument Sans","Open Sans","Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.6}
+img{max-width:100%;display:block}
+a{color:var(--teal)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* Hero */
+.hero{position:relative;color:#fff;background:var(--teal) url("btor-pship009/bg-teal-03.jpg") center/cover;overflow:hidden}
+.hero::after{content:"";position:absolute;top:0;right:0;bottom:0;width:72px;background:url("btor-pship009/band-yellow-03.png") repeat-y center/72px auto}
+.hero .wrap{position:relative;z-index:1;padding-top:56px;padding-bottom:72px;padding-right:110px}
+.hero .logo{width:210px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--burgundy);margin:0 0 6px}
+.hero .kicker{color:var(--yellow);margin-top:64px}
+.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.08;letter-spacing:-.02em;margin:10px 0 18px;max-width:900px}
+.hero .lead{font-size:clamp(17px,2vw,20px);color:var(--off);max-width:760px;margin:0 0 26px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px}
+.hero .meta span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--yellow);margin-right:8px;vertical-align:middle}
+
+/* Sticky TOC */
+.toc{position:sticky;top:0;z-index:20;background:rgba(247,240,236,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+.toc a{flex:none;padding:7px 13px;border-radius:999px;font-size:13px;font-weight:600;text-decoration:none;color:var(--teal);border:1px solid var(--line);background:#fff}
+.toc a:hover{background:var(--teal);color:#fff}
+
+/* Sections */
+section.s{position:relative;padding:72px 0}
+section.s::before{content:"";position:absolute;left:0;top:0;bottom:0;width:22px;background:url("btor-pship009/band-teal-03.png") repeat-y center/22px auto;opacity:.9}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.15;letter-spacing:-.015em;color:var(--teal);margin:0 0 28px}
+h3{color:var(--teal);margin:0 0 6px;font-size:19px;line-height:1.3}
+.label{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--burgundy);margin:0 0 4px}
+.grid{display:grid;gap:18px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:#fff;border-radius:14px;padding:22px}
+.card.dark{background:var(--teal);color:#fff}
+.card.dark h3,.card.dark .label{color:var(--yellow)}
+.card.tint{background:var(--teal-tint)}
+.note{background:var(--yellow-tint);border-radius:14px;padding:16px 20px;font-size:15px}
+.note b{color:var(--burgundy)}
+.stat .n{font-size:44px;font-weight:700;line-height:1;color:var(--teal);letter-spacing:-.02em}
+.stat .u{font-weight:700;color:var(--burgundy);margin:8px 0 4px}
+.stat p{margin:0;font-size:14px;color:var(--muted)}
+.facts{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 28px}
+.facts div p{margin:0}
+ul.clean{margin:0;padding-left:20px}
+ul.clean li{margin-bottom:10px}
+.num{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;flex:none}
+.num.burg{background:var(--burgundy)}
+.row{display:flex;gap:14px;align-items:flex-start}
+.two{display:grid;grid-template-columns:1.45fr 1fr;gap:28px;align-items:start}
+.small{font-size:14px;color:var(--muted)}
+
+/* Photo band */
+figure.photo{margin:0;position:relative}
+figure.photo img{width:100%;height:min(62vh,620px);object-fit:cover}
+figure.photo figcaption{position:absolute;left:24px;bottom:18px;max-width:min(560px,calc(100% - 48px));background:rgba(0,75,92,.88);color:#fff;font-size:14px;padding:9px 14px;border-radius:10px}
+
+/* Section divider */
+.divider{background:var(--teal);color:#fff;padding:84px 0;position:relative}
+.divider::before{content:"";position:absolute;left:0;top:0;bottom:0;width:60px;background:url("btor-pship009/band-yellow-03.png") repeat-y center/60px auto}
+.divider .kicker{color:var(--yellow)}
+.divider h2{color:#fff;font-size:clamp(34px,5vw,52px);margin-bottom:12px}
+.divider p{color:var(--off);max-width:680px;margin:0;font-size:18px}
+
+/* People */
+.people p{margin:0 0 12px}
+.people b{display:block}
+.people span{font-size:14px;color:var(--teal)}
+.card.dark.people span{color:var(--off)}
+section.s .wrap{padding-left:48px}
+[id]{scroll-margin-top:64px}
+
+/* Days */
+.day .d{font-size:22px;font-weight:700;color:var(--teal)}
+.day .dt{font-weight:700;color:var(--burgundy);font-size:14px;margin-bottom:8px}
+.day p{margin:0;font-size:15px}
+
+/* Footer */
+.end{background:var(--teal) url("btor-pship009/bg-teal-03.jpg") center/cover;color:#fff;padding:80px 0;position:relative}
+.end .kicker{color:var(--yellow)}
+.end h2{color:#fff;font-size:clamp(30px,4.4vw,46px)}
+.end p{color:var(--off);max-width:760px}
+.end .logo{width:190px;margin-bottom:40px}
+footer.f{padding:18px 0;font-size:13px;color:var(--muted);text-align:center}
+
+@media (max-width:900px){
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .g3,.two{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .g4,.g2{grid-template-columns:1fr}
+  .hero .wrap{padding-right:70px}
+  .hero::after{width:44px;background-size:44px auto}
+  section.s{padding:56px 0}
+  section.s .wrap{padding-left:34px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Tambahan laporan */
+.intro{max-width:760px;margin:-8px 0 28px;font-size:17px}
+.stat .n{font-size:38px;white-space:nowrap}
+.split{display:grid;grid-template-columns:1.15fr 1fr;gap:32px;align-items:center}
+.split.flip .inset{order:2}
+.inset{margin:0}
+.inset img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:14px}
+.inset figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.steps{margin:0;padding-left:22px}
+.steps li{margin-bottom:8px;padding-left:4px}
+.steps li::marker{color:var(--burgundy);font-weight:700}
+.pics .card{padding:0;overflow:hidden}
+.pics img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.pics h3{margin:18px 20px 6px}
+.pics p{margin:0 20px 20px}
+.wide{grid-column:1/-1}
+.quote{margin:40px 0 0;padding-left:22px;border-left:4px solid var(--yellow);font-size:clamp(20px,2.6vw,26px);line-height:1.35;color:var(--teal);font-weight:600}
+.quote cite{display:block;margin-top:10px;font-size:14px;font-style:normal;font-weight:400;color:var(--muted)}
+.tt{margin:30px 0 12px}
+.plan{background:#fff;border-radius:14px;overflow-x:auto}
+.plan table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;line-height:1.45}
+.plan th,.plan td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.plan tr:last-child>*{border-bottom:0}
+.plan thead th{background:var(--teal);color:#fff;font-size:13px}
+.plan tbody th{color:var(--teal);width:22%}
+.plan td{width:26%}
+.plan .no{color:var(--muted)}
+.end a{color:#fff}
+a:focus-visible,.plan:focus-visible{outline:3px solid var(--burgundy);outline-offset:2px}
+@media (max-width:900px){.split{grid-template-columns:1fr;gap:20px}.split.flip .inset{order:0}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="logo" src="btor-pship009/logo-white.png" alt="Yayasan Planet Indonesia">
+    <p class="kicker">Back to Office Report · PSHIP011</p>
+    <h1>144 Patroli, 2.162 Kilometer: Mengapa Bagan Masih Kembali ke Laut Labengki?</h1>
+    <p class="lead">Refleksi Capaian dan Penyusunan Rencana Program Lanjutan bersama Toli-Toli Labengki Giant Clam Conservation (TLGC)</p>
+    <div class="meta">
+      <span>Lalonggasumeeto, Konawe, Sulawesi Tenggara</span>
+      <span>2–7 Desember 2026</span>
+      <span>Tim Penskalaan dan Kemitraan YPI</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Daftar isi">
+  <div class="wrap">
+    <a href="#ringkasan">Ringkasan</a>
+    <a href="#patroli">Hasil patroli</a>
+    <a href="#refleksi">Refleksi bersama</a>
+    <a href="#lembaga">Pokdarwis dan desa</a>
+    <a href="#arah">Arah 2027–2029</a>
+    <a href="#data">Data dan MEL</a>
+    <a href="#rtl">Rencana tindak lanjut</a>
+    <a href="#rekomendasi">Rekomendasi</a>
+    <a href="#peserta">Peserta dan jadwal</a>
+  </div>
+</nav>
+
+<figure class="photo">
+  <img src="btor-pship011-tlgc/foto-peta.jpg" alt="Anggota tim TLGC menunjuk grid patroli pada peta Labengki di layar, disaksikan rekan-rekannya">
+  <figcaption>Tim TLGC membaca peta patroli Labengki, 5 Desember 2026</figcaption>
+</figure>
+
+<section class="s" id="ringkasan">
+  <div class="wrap">
+    <p class="kicker">Ringkasan</p>
+    <h2>Patroli sudah menghasilkan data. Tindak lanjutnya belum menyusul</h2>
+    <p class="intro">Selama tahun pertama, TLGC dan Kelompok Sadar Wisata (Pokdarwis) Singgapore menjaga Taman Wisata Alam (TWA) Teluk Lasolo dan wilayah tangkap tradisional Pulau Labengki. Pada Desember 2026, TLGC dan YPI duduk bersama untuk membaca hasilnya dan menyusun program 2027–2029.</p>
+    <div class="grid g4">
+      <div class="card stat"><div class="n">144</div><div class="u">patroli laut</div><p>Menempuh 2.162,6 km</p></div>
+      <div class="card stat"><div class="n">44,7%</div><div class="u">grid pengawasan terjangkau</div><p>527,7 dari 1.181 km²</p></div>
+      <div class="card stat"><div class="n">77</div><div class="u">temuan</div><p>66 aktivitas manusia; 33 dari seluruh temuan dikategorikan pelanggaran</p></div>
+      <div class="card stat"><div class="n">6 dari 62</div><div class="u">laporan ditindaklanjuti</div><p>9,7%, target 10% belum tercapai</p></div>
+    </div>
+    <div class="card tint facts">
+      <div><p class="label">Nomor TOR</p><p>TECH051 (PSHIP011)</p></div>
+      <div><p class="label">Penanggung jawab</p><p>Dhyar Prayoga R</p></div>
+      <div><p class="label">Lokasi</p><p>Kantor TLGC, Lalonggasumeeto, Kabupaten Konawe</p></div>
+      <div><p class="label">Waktu</p><p>Sesi kerja 3–6 Desember 2026</p></div>
+      <div><p class="label">Tahun pertama</p><p>November 2025–Oktober 2026</p></div>
+    </div>
+    <p class="small" style="margin-top:14px">Angka patroli adalah data awal WebGIS per 30 November 2026. BTOR mencatat 62 laporan temuan untuk tindak lanjut, sedangkan WebGIS mencatat 77 temuan. Selisihnya belum dijelaskan dalam BTOR.</p>
+  </div>
+</section>
+
+<section class="s" id="patroli" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker">Hasil patroli</p>
+    <h2>Temuan sempat turun tajam, lalu naik lagi menjelang akhir tahun</h2>
+    <div class="two">
+      <div>
+        <p style="margin-top:0">Ukurannya adalah <em>encounter rate</em>, yaitu jumlah temuan setiap 100 km patroli. Jika dua paruh tahun dibandingkan, angkanya turun 53,2%, dari 5,5 menjadi 2,6. Rincian per bulan memberi cerita yang lebih hati-hati.</p>
+        <div class="plan" tabindex="0" role="region" aria-label="Encounter rate per periode"><table style="min-width:0">
+          <thead><tr><th scope="col">Periode 2026</th><th scope="col">Temuan per 100 km</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Maret–Juni</th><td>0–0,8 (terendah)</td></tr>
+            <tr><th scope="row">Juli</th><td>1,0</td></tr>
+            <tr><th scope="row">Oktober</th><td>4,0</td></tr>
+            <tr><th scope="row">November</th><td>3,6</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="card dark">
+        <p class="label">Penjelasan peserta</p>
+        <h3>Bagan kembali beroperasi sejak Oktober</h3>
+        <p>Bagan muncul lagi di pinggir dan di dalam batas TWA. Menurut peserta, penyebabnya adalah belum pernah ada sanksi.</p>
+        <p style="margin:0">Penurunan pada tahun pertama karena itu belum dapat disebut stabil. Pola musiman perlu diperhitungkan saat menetapkan angka awal periode berikutnya.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<figure class="photo">
+  <img src="btor-pship011-tlgc/foto-refleksi.jpg" alt="Peserta berdiskusi sambil berdiri di depan kertas besar berisi sticky note refleksi" loading="lazy">
+  <figcaption>Membahas catatan refleksi yang ditempel di dinding, 4 Desember 2026</figcaption>
+</figure>
+
+<section class="s" id="refleksi">
+  <div class="wrap">
+    <p class="kicker">Refleksi bersama</p>
+    <h2>Apa yang berhasil, dipelajari, dan belum berjalan</h2>
+    <div class="grid g3">
+      <div class="card"><p class="label">Liked</p><h3>Tim tahu ke mana harus berpatroli</h3><p style="margin:0">SMART Patrol dinilai sebagai hasil terpenting. Peserta juga melihat warga mulai sadar pentingnya menjaga kawasan, dan tenggiri muncul di luar musim biasanya, Mei–Juni.</p></div>
+      <div class="card"><p class="label">Learned</p><h3>Data awal harus lebih teliti</h3><p style="margin:0">Data menunjukkan bagan sebagai pelanggaran terbanyak sekaligus yang paling sulit ditindak. Gae lebih mudah ditangani karena izinnya jelas.</p></div>
+      <div class="card"><p class="label">Lacked</p><h3>Belum ada meja bersama</h3><p style="margin:0">Rapat multipihak belum pernah diadakan. Belum ada bagan di Labengki yang dikenai sanksi; Balai KSDA baru memberi surat teguran kepada pelanggar kawasan.</p></div>
+    </div>
+    <div class="note" style="margin-top:18px"><b>Catatan:</b> perubahan kesadaran warga dan kemunculan tenggiri adalah pengamatan peserta, belum hasil pengukuran.</div>
+  </div>
+</section>
+
+<section class="s" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker">Status tahun pertama</p>
+    <h2>Satu output tercapai, selebihnya masih sebagian</h2>
+    <div class="split">
+      <figure class="inset"><img src="btor-pship011-tlgc/foto-review.jpg" alt="Peserta duduk mengelilingi meja sambil menelusuri tabel capaian di layar" loading="lazy"><figcaption>Menelusuri capaian tahun pertama, 3 Desember 2026</figcaption></figure>
+      <ul class="clean">
+        <li><b>Pokdarwis sebagai badan tata kelola lokal:</b> tercapai untuk dokumen tahun pertama.</li>
+        <li><b>Tim patroli dan data rutin:</b> 4 anggota dan data patroli tersedia, beberapa dokumen pendukung belum lengkap.</li>
+        <li><b>Tindak lanjut aparat:</b> 6 laporan ditindaklanjuti secara persuasif melalui patroli bersama PSDKP.</li>
+        <li><b>Dukungan Pemerintah Desa Labengki:</b> SK retribusi sudah terbit, MoU ditargetkan ditandatangani Januari–Maret 2027.</li>
+        <li><b>Penangkapan ikan ilegal dan merusak menurun:</b> tidak ada laporan penggunaan bius dan potasium sianida, tetapi data alat tangkap merusak lainnya belum terisi.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="lembaga" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker">Pokdarwis dan desa</p>
+    <h2>Desa menyerahkan retribusi wisata kepada warganya sendiri</h2>
+    <div class="grid g2">
+      <div class="card">
+        <p class="label">Keputusan Kepala Desa Labengki</p>
+        <h3>Rp15.000 menjadi Rp30.000 per orang</h3>
+        <p>Pokdarwis Singgapore kini memungut dan mengelola retribusi wisatawan. Per 1 Desember 2026 terkumpul Rp1.370.000 dari 58 pengunjung, dan Rp370.000 sudah dipakai merawat fasilitas umum.</p>
+        <p style="margin:0">Uang ini untuk fasilitas wisata Labengki. Hanya 15% yang masuk kas Pokdarwis.</p>
+      </div>
+      <div class="card">
+        <p class="label">Kekuatan lembaga</p>
+        <h3>Skor 4,76 dari 5, tetapi 6 dari 38 anggota aktif</h3>
+        <p>Skor itu adalah penilaian diri 8 pengurus. Pandangan warga belum ikut diukur.</p>
+        <p style="margin:0">TLGC dan YPI sepakat mengukur ulang dengan Indeks Kemandirian lembaga dan survei rumah tangga (Household Impact Survey).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider" id="arah">
+  <div class="wrap" style="padding-left:110px">
+    <p class="kicker">Arah 2027–2029</p>
+    <h2>Dari mengawasi kawasan ke mengelola laut bersama</h2>
+    <p>Patroli tetap menjadi kegiatan inti. Di sekelilingnya, nelayan dan Pokdarwis mengelola perikanan, aturan, dan ekonomi warga.</p>
+  </div>
+</div>
+
+<section class="s">
+  <div class="wrap">
+    <div class="split flip">
+      <figure class="inset"><img src="btor-pship011-tlgc/foto-logframe.jpg" alt="Sticky note kuning dan merah muda berisi usulan output dan indikator pengelolaan perikanan" loading="lazy"><figcaption>Usulan output dan indikator dari peserta, 5 Desember 2026</figcaption></figure>
+      <div>
+        <p style="margin-top:0">Peserta merumuskan perubahan yang dituju dengan logika jika–maka–sehingga. Mereka sepakat bahwa tujuan program harus mencakup seluruh kerja TLGC, tidak hanya ekowisata.</p>
+        <p>Zona tangkap tradisional 0–4 mil sudah diatur Kementerian Kelautan dan Perikanan. Menurut peserta, yang dibutuhkan adalah sosialisasi dan pengawalan. Peraturan Desa (Perdes) yang direncanakan mengatur hal lain, yaitu alat dan praktik penangkapan ikan.</p>
+      </div>
+    </div>
+    <h3 class="tt">Empat output dalam draf logframe</h3>
+    <div class="grid g2">
+      <div class="card row"><span class="num">1</span><div><h3>Pengelolaan perikanan</h3><p style="margin:0">Perdes aturan tangkap, kelompok enumerator nelayan, 225 kartu KUSUKA, dan 225 dokumen Pas Kecil/e-BKP.</p></div></div>
+      <div class="card row"><span class="num">2</span><div><h3>Perlindungan kawasan dan spesies kunci</h3><p style="margin:0">5 anggota patroli baru, tambahan cakupan 75 km², dan tindak lanjut kasus naik dari 9,7% menjadi 20%.</p></div></div>
+      <div class="card row"><span class="num">3</span><div><h3>Tata kelola Pokdarwis</h3><p style="margin:0">Laporan keuangan terverifikasi, rencana kerja tahunan, pendapatan, aset, dan program swadaya.</p></div></div>
+      <div class="card row"><span class="num">4</span><div><h3>Penghidupan regeneratif</h3><p style="margin:0">150 anggota baru simpan pinjam, 155 orang terlatih menyusun anggaran rumah tangga, dan 4 kelompok usaha bersama mengakses Dana Usaha Produktif (DUP).</p></div></div>
+    </div>
+    <div class="note" style="margin-top:18px"><b>Masih draf.</b> Sebagian angka awal, asumsi, dan target kuartalan belum diisi. Indikator untuk co-management dan keterlibatan anak muda juga belum ada, sehingga masuk rekomendasi.</div>
+  </div>
+</section>
+
+<section class="s" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker">Ekonomi warga</p>
+    <h2>Menabung dulu, meminjam kemudian</h2>
+    <div class="split">
+      <figure class="inset"><img src="btor-pship011-tlgc/foto-dana.jpg" alt="Peserta menyimak paparan Dana Usaha Produktif di ruang kayu kantor TLGC" loading="lazy"><figcaption>Sesi dana ketahanan dan DUP, 5 Desember 2026</figcaption></figure>
+      <div>
+        <p style="margin-top:0">YPI berbagi pengalaman lembaga dampingan di Kalimantan Barat:</p>
+        <ul class="clean">
+          <li>Anggota menabung sebelum pinjaman dibuka.</li>
+          <li>Pinjaman paling banyak 1,5–2 kali tabungan.</li>
+          <li>Uang retribusi tidak dicampur dengan simpanan anggota.</li>
+          <li>DUP cair setelah usulan diverifikasi.</li>
+        </ul>
+        <p style="margin-bottom:0">Menurut TLGC, menabung belum menjadi kebiasaan warga Labengki. Simpan pinjam karena itu disarankan mulai dari kelompok kecil.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="data" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker">Data dan MEL</p>
+    <h2>Data patroli cukup diunggah, lalu langsung terbaca</h2>
+    <div class="split flip">
+      <figure class="inset"><img src="btor-pship011-tlgc/foto-data.jpg" alt="Peserta melihat tabel upaya patroli per bulan di layar proyektor" loading="lazy"><figcaption>Membaca rekap patroli per bulan, 4 Desember 2026</figcaption></figure>
+      <ul class="clean">
+        <li>SMART Desktop sulit dikonfigurasi di perangkat TLGC, meskipun sudah ada 9 kali coaching jarak jauh.</li>
+        <li>Pengolahan data dialihkan ke WebGIS Monitoring SMART Patrol. Sulman Sukrih, koordinator patroli, menjalankan simulasi unggah data dengan lancar.</li>
+        <li>Grid patroli akan diperinci dari 5×5 km menjadi 2,5×2,5 km.</li>
+        <li>Bukti capaian disimpan per indikator sejak bulan pertama, dengan register untuk 33 indikator.</li>
+        <li>Catatan penjualan dari tiga pengepul akan dilengkapi jumlah trip melaut, agar hasil tangkapan per trip (CPUE) dapat dihitung mulai 2027.</li>
+      </ul>
+    </div>
+    <p class="small" style="margin-top:22px">Tidak ada pre-test dan post-test. Peningkatan pemahaman peserta hanya dicatat dari pengamatan fasilitator.</p>
+  </div>
+</section>
+
+<section class="s" id="rtl" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker">Rencana tindak lanjut · Januari–Mei 2027</p>
+    <h2>Empat langkah yang dipimpin tim TLGC</h2>
+    <div class="plan" tabindex="0" role="region" aria-label="Rencana tindak lanjut TLGC"><table>
+      <thead><tr><th scope="col">Langkah</th><th scope="col">Penanggung jawab</th><th scope="col">Tanda berhasil</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Menyusun data model dan mentoring data CPUE</th><td>Syahrul Gunawan</td><td>Dashboard perikanan berjalan</td></tr>
+        <tr><th scope="row">Validasi logframe dan anggaran program</th><td>Sri Maulaini</td><td>Proposal disetujui</td></tr>
+        <tr><th scope="row">Mentoring persiapan dana ketahanan Pokdarwis Singgapore</th><td>Ulfiah Alimin</td><td>Komponen dana ketahanan diterapkan TLGC dan Pokdarwis</td></tr>
+        <tr><th scope="row">Mentoring SMART Patrol</th><td>Sulman Sukrih</td><td>Dashboard SMART Patrol akurat</td></tr>
+      </tbody></table></div>
+    <p style="margin:22px 0 0">Jadwal per minggu belum disepakati. YPI mendampingi penyelesaian MEL Plan, angka awal indikator, dan pembersihan data patroli.</p>
+  </div>
+</section>
+
+<section class="s" id="rekomendasi" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker">Rekomendasi tim</p>
+    <h2>Agar data patroli berujung pada tindakan</h2>
+    <div class="grid g2">
+      <div class="card tint"><h3>Bawa data ke forum multipihak</h3><p style="margin:0">Ajak Balai KSDA, PSDKP, pemerintah desa, dan pemerintah daerah menyepakati siapa menerima laporan, berapa hari, dan bentuk tanggapannya. Penindakan adalah wewenang Balai KSDA dan PSDKP.</p></div>
+      <div class="card tint"><h3>Perkuat Pokdarwis sebelum dana disalurkan</h3><p style="margin:0">Siapkan SOP simpan pinjam, pencatatan yang tertib, dan pemisahan uang retribusi.</p></div>
+      <div class="card tint"><h3>Dorong pengakuan hak kelola nelayan</h3><p style="margin:0">Jalur yang diusulkan adalah kemitraan konservasi dengan Balai KSDA: peta disepakati pada 2027, usulan diajukan pada 2028, dan pengakuan terbit pada 2029.</p></div>
+      <div class="card tint"><h3>Siapkan generasi penjaga berikutnya</h3><p style="margin:0">Dari 5 anggota patroli baru, minimal 3 diusulkan berusia 18–30 tahun dari Pokdarwis atau keluarga nelayan Labengki.</p></div>
+    </div>
+  </div>
+</section>
+
+<figure class="photo">
+  <img src="btor-pship011-tlgc/foto-malam.jpg" alt="Peserta bekerja pada malam hari di teras kayu dengan layar proyektor menyala" loading="lazy" style="object-position:50% 70%">
+  <figcaption>Pekerjaan berlanjut sampai malam, 6 Desember 2026</figcaption>
+</figure>
+
+<section class="s" id="peserta">
+  <div class="wrap">
+    <p class="kicker">Peserta</p>
+    <h2>Tim yang menyusun rencana bersama</h2>
+    <div class="grid g2">
+      <div class="card people">
+        <h3 style="margin-bottom:14px">TLGC</h3>
+        <p><b>Habib Nadjar Buduha</b><span>Ketua Yayasan</span></p>
+        <p><b>Sri Maulaini</b><span>Program Manager</span></p>
+        <p><b>Ulfiah Alimin</b><span>Fisheries Program and Conservation Advocacy</span></p>
+        <p><b>Sulman Sukrih</b><span>Field Supervisor</span></p>
+        <p style="margin:0"><b>Syahrul Gunawan</b><span>Media Staff</span></p>
+      </div>
+      <div class="card dark people">
+        <h3 style="margin-bottom:14px">YPI</h3>
+        <p><b>Pramudya Lazuardi</b><span>Scaling &amp; Partnership Manager</span></p>
+        <p><b>Dhyar Prayoga R</b><span>MEL Partnership Supervisor</span></p>
+        <p style="margin:0"><b>Ihsan Pranadega Nasution</b><span>Scaling &amp; Partnership Supervisor</span></p>
+      </div>
+    </div>
+    <h3 class="tt">Realisasi jadwal</h3>
+    <div class="grid g3">
+      <div class="card tint day"><div class="d">2–3 Des</div><div class="dt">Perjalanan</div><p>Tim YPI menuju Lalonggasumeeto.</p></div>
+      <div class="card day"><div class="d">3 Des</div><div class="dt">Refleksi</div><p>Tinjauan capaian tahun pertama dan data penjualan hasil tangkapan.</p></div>
+      <div class="card day"><div class="d">4 Des</div><div class="dt">Penguatan MEL</div><p>Theory of Change, indikator, dan manajemen data.</p></div>
+      <div class="card day"><div class="d">5 Des</div><div class="dt">Menyusun program</div><p>Theory of Change, logframe, dana ketahanan, dan DUP.</p></div>
+      <div class="card day"><div class="d">6 Des</div><div class="dt">Target dan rencana</div><p>Target, bukti, WebGIS, dan rencana tindak lanjut.</p></div>
+      <div class="card tint day"><div class="d">7 Des</div><div class="dt">Perjalanan</div><p>Tim YPI melanjutkan perjalanan ke Ende, Flores.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <img class="logo" src="btor-pship009/logo-white.png" alt="Yayasan Planet Indonesia">
+    <p class="kicker">Penutup</p>
+    <h2>Menata laut, menata masa depan</h2>
+    <p>Kalimat ini tertulis di punggung kaus tim TLGC. Data sudah ada di tangan mereka. Langkah berikutnya adalah membuat semua pihak yang berwenang duduk di meja yang sama.</p>
+    <p>Sumber: <a href="https://docs.google.com/document/d/1xDBcMKemE4PwxIpLaCQuFbSu4DIGGj6A9X97xgZwRGg/edit" target="_blank" rel="noopener noreferrer">BTOR PSHIP011</a> dan <a href="https://labengki-monitoring.vercel.app/" target="_blank" rel="noopener noreferrer">WebGIS Monitoring SMART Patrol Labengki</a>.</p>
+  </div>
+</section>
+<footer class="f">BTOR PSHIP011 · Refleksi Capaian dan Rencana Program Lanjutan bersama TLGC · Yayasan Planet Indonesia</footer>
+</body>
+</html>
