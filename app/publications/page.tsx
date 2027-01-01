@@ -231,6 +231,141 @@ const publications: Publication[] = [
   },
 
   {
+    id: 23,
+    title:
+      "14 Desa, Satu Cara Mencatat: Tiga Hari Menyiapkan Patroli di Ende",
+    source: "YPI",
+    partner: "",
+    year: 2025,
+    category: "Activity Report",
+    topic: "SMART Patrol",
+    description:
+      "BTOR PSHIP013 (2025): ToT SMART Patrol bersama Yayasan Tananua Flores, Ende, Nusa Tenggara Timur, 5–7 November 2025.",
+    url: "/learning/reports/btor-2025-pship013",
+    image: "/learning-reports/btor-2025-pship013-cover.jpg",
+  },
+
+  {
+    id: 22,
+    title:
+      "44 Marga Mendirikan Perusahaan Sendiri: Apa yang Bisa Dipelajari dari Namblong?",
+    source: "YPI",
+    partner: "",
+    year: 2025,
+    category: "Activity Report",
+    topic: "Community Governance",
+    description:
+      "BTOR PSHIP012 (2025): Kunjungan belajar ke BUMMA Yombe Namblong Gua, Kabupaten Jayapura, Papua, 29 Agustus–1 September 2025.",
+    url: "/learning/reports/btor-2025-pship012",
+    image: "/learning-reports/btor-2025-pship012-cover.jpg",
+  },
+
+  {
+    id: 21,
+    title:
+      "Di Mana Sebuah Kemitraan Sebaiknya Dimulai? Jawabannya Ada di KM 38",
+    source: "YPI",
+    partner: "",
+    year: 2025,
+    category: "Activity Report",
+    topic: "Community Forestry",
+    description:
+      "BTOR PSHIP011 (2025): Kunjungan kemitraan ke Himba Raya Indonesia (HIRAI), Palangka Raya, Kalimantan Tengah, 29–30 Juli 2025.",
+    url: "/learning/reports/btor-2025-pship011",
+    image: "/learning-reports/btor-2025-pship011-cover.jpg",
+  },
+
+  {
+    id: 20,
+    title:
+      "Tujuh Orang dari Bengkulu, Tiga Hari di Pontianak: Bagaimana Mengukur Perubahan Bersama?",
+    source: "YPI",
+    partner: "",
+    year: 2025,
+    category: "Activity Report",
+    topic: "MEL & SMART Patrol",
+    description:
+      "BTOR PSHIP010 (2025): Pertukaran pembelajaran MEL AKAR Global Inisiatif ke YPI, Pontianak, 23–25 Juli 2025.",
+    url: "/learning/reports/btor-2025-pship010",
+    image: "/learning-reports/btor-2025-pship010-cover.jpg",
+  },
+
+  {
+    id: 19,
+    title:
+      "Dua Kemitraan, Satu Pertanyaan: Apa Arti Dampak bagi Warga?",
+    source: "YPI",
+    partner: "",
+    year: 2025,
+    category: "Activity Report",
+    topic: "MEL & SMART Patrol",
+    description:
+      "BTOR PSHIP009 (2025): Refleksi kemitraan dan penyelarasan MEL bersama AKAR di Bengkulu dan JARI di Mataram, 17–21 Juli 2025.",
+    url: "/learning/reports/btor-2025-pship009",
+    image: "/learning-reports/btor-2025-pship009-cover.jpg",
+  },
+
+  {
+    id: 18,
+    title:
+      "Setelah Laporan Selesai, Siapa yang Masih Memakai Datanya?",
+    source: "YPI",
+    partner: "",
+    year: 2025,
+    category: "Activity Report",
+    topic: "MEL & SMART Patrol",
+    description:
+      "BTOR PSHIP008 (2025): Pertukaran pembelajaran MEL bersama Yayasan HAkA dan FKL, Pontianak, 15–16 Mei 2025.",
+    url: "/learning/reports/btor-2025-pship008",
+    image: "/learning-reports/btor-2025-pship008-cover.jpg",
+  },
+
+  {
+    id: 17,
+    title:
+      "Pesawat Batal, Perjalanan Berlanjut: Apa yang Menunggu di Kebun Pala Bicoli?",
+    source: "YPI",
+    partner: "",
+    year: 2025,
+    category: "Activity Report",
+    topic: "Community Conservation",
+    description:
+      "BTOR PSHIP007 (2025): Kunjungan ke Yayasan Fala Lamo, Halmahera Timur, Maluku Utara, 13–17 Mei 2025.",
+    url: "/learning/reports/btor-2025-pship007",
+    image: "/learning-reports/btor-2025-pship007-cover.jpg",
+  },
+
+  {
+    id: 16,
+    title:
+      "Apa yang Sedang Ditumbuhkan Warga Ilomata di Tepi Taman Nasional?",
+    source: "YPI",
+    partner: "",
+    year: 2025,
+    category: "Activity Report",
+    topic: "Community Conservation",
+    description:
+      "BTOR PSHIP002 (2025): Kunjungan belajar ke Japesda dan PUMK Ilomata, Gorontalo, 14–18 Februari 2025.",
+    url: "/learning/reports/btor-2025-pship002",
+    image: "/learning-reports/btor-2025-pship002-cover.jpg",
+  },
+
+  {
+    id: 15,
+    title:
+      "Siapa yang Berhak Menentukan Cara Masyarakat Adat Diakui? Catatan dari Bengkulu",
+    source: "YPI",
+    partner: "",
+    year: 2025,
+    category: "Activity Report",
+    topic: "Community Governance",
+    description:
+      "BTOR PSHIP001 (2025): Konferensi Internasional Masyarakat Hukum Adat bersama AKAR Global Inisiatif, Bengkulu, 20–24 Januari 2025.",
+    url: "/learning/reports/btor-2025-pship001",
+    image: "/learning-reports/btor-2025-pship001-cover.jpg",
+  },
+
+  {
     id: 4,
     title:
       "Dari Desa untuk Bumi: Spiritualitas Ekologis dan Gerakan Konservasi Berbasis Komunitas di Flores",

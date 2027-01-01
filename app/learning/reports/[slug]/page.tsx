@@ -64,6 +64,96 @@ const reports: ReportConfig[] = [
   },
 
   {
+    slug: "btor-2025-pship001",
+    title:
+      "Siapa yang Berhak Menentukan Cara Masyarakat Adat Diakui? Catatan dari Bengkulu",
+    category: "Activity Report",
+    description:
+      "BTOR PSHIP001 (2025): Konferensi Internasional Masyarakat Hukum Adat bersama AKAR Global Inisiatif, Bengkulu, 20–24 Januari 2025.",
+    htmlPath: "/learning-reports/btor-2025-pship001.html",
+  },
+
+  {
+    slug: "btor-2025-pship002",
+    title:
+      "Apa yang Sedang Ditumbuhkan Warga Ilomata di Tepi Taman Nasional?",
+    category: "Activity Report",
+    description:
+      "BTOR PSHIP002 (2025): Kunjungan belajar ke Japesda dan PUMK Ilomata, Gorontalo, 14–18 Februari 2025.",
+    htmlPath: "/learning-reports/btor-2025-pship002.html",
+  },
+
+  {
+    slug: "btor-2025-pship007",
+    title:
+      "Pesawat Batal, Perjalanan Berlanjut: Apa yang Menunggu di Kebun Pala Bicoli?",
+    category: "Activity Report",
+    description:
+      "BTOR PSHIP007 (2025): Kunjungan ke Yayasan Fala Lamo, Halmahera Timur, Maluku Utara, 13–17 Mei 2025.",
+    htmlPath: "/learning-reports/btor-2025-pship007.html",
+  },
+
+  {
+    slug: "btor-2025-pship008",
+    title:
+      "Setelah Laporan Selesai, Siapa yang Masih Memakai Datanya?",
+    category: "Activity Report",
+    description:
+      "BTOR PSHIP008 (2025): Pertukaran pembelajaran MEL bersama Yayasan HAkA dan FKL, Pontianak, 15–16 Mei 2025.",
+    htmlPath: "/learning-reports/btor-2025-pship008.html",
+  },
+
+  {
+    slug: "btor-2025-pship009",
+    title:
+      "Dua Kemitraan, Satu Pertanyaan: Apa Arti Dampak bagi Warga?",
+    category: "Activity Report",
+    description:
+      "BTOR PSHIP009 (2025): Refleksi kemitraan dan penyelarasan MEL bersama AKAR di Bengkulu dan JARI di Mataram, 17–21 Juli 2025.",
+    htmlPath: "/learning-reports/btor-2025-pship009.html",
+  },
+
+  {
+    slug: "btor-2025-pship010",
+    title:
+      "Tujuh Orang dari Bengkulu, Tiga Hari di Pontianak: Bagaimana Mengukur Perubahan Bersama?",
+    category: "Activity Report",
+    description:
+      "BTOR PSHIP010 (2025): Pertukaran pembelajaran MEL AKAR Global Inisiatif ke YPI, Pontianak, 23–25 Juli 2025.",
+    htmlPath: "/learning-reports/btor-2025-pship010.html",
+  },
+
+  {
+    slug: "btor-2025-pship011",
+    title:
+      "Di Mana Sebuah Kemitraan Sebaiknya Dimulai? Jawabannya Ada di KM 38",
+    category: "Activity Report",
+    description:
+      "BTOR PSHIP011 (2025): Kunjungan kemitraan ke Himba Raya Indonesia (HIRAI), Palangka Raya, Kalimantan Tengah, 29–30 Juli 2025.",
+    htmlPath: "/learning-reports/btor-2025-pship011.html",
+  },
+
+  {
+    slug: "btor-2025-pship012",
+    title:
+      "44 Marga Mendirikan Perusahaan Sendiri: Apa yang Bisa Dipelajari dari Namblong?",
+    category: "Activity Report",
+    description:
+      "BTOR PSHIP012 (2025): Kunjungan belajar ke BUMMA Yombe Namblong Gua, Kabupaten Jayapura, Papua, 29 Agustus–1 September 2025.",
+    htmlPath: "/learning-reports/btor-2025-pship012.html",
+  },
+
+  {
+    slug: "btor-2025-pship013",
+    title:
+      "14 Desa, Satu Cara Mencatat: Tiga Hari Menyiapkan Patroli di Ende",
+    category: "Activity Report",
+    description:
+      "BTOR PSHIP013 (2025): ToT SMART Patrol bersama Yayasan Tananua Flores, Ende, Nusa Tenggara Timur, 5–7 November 2025.",
+    htmlPath: "/learning-reports/btor-2025-pship013.html",
+  },
+
+  {
     slug: "btor-pship008",
     title:
       "21 Indikator, Dua Hari, Satu Meja: Seberapa Kuat Bukti di Balik Angka?",
