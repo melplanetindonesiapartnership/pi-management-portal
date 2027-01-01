@@ -13,30 +13,33 @@ type LearningReport = {
 const learningReports: LearningReport[] = [
   {
     slug: "ilomata-forest-loss-impact",
-    title: "Ilomata Forest Loss Impact",
+    title:
+      "26 Warga, 211 Kilometer Patroli: Apa yang Berubah di Hutan Ilomata?",
     category: "Impact Assessment",
     description:
-      "Kajian dampak pendampingan terhadap tutupan hutan di Desa Ilomata.",
+      "Ilomata Forest Loss Impact. Kajian dampak pendampingan JAPESDA terhadap tutupan hutan di Desa Ilomata, Gorontalo, 2018–2025.",
     status: "Available",
     image: "/learning-reports/ilomata-cover.jpg",
   },
 
   {
     slug: "mentawai-community-forest",
-    title: "Mentawai Community Forest",
+    title:
+      "14 Banding 1: Apa yang Terjadi pada Hutan Mentawai di Tangan Masyarakat?",
     category: "Impact Assessment",
     description:
-      "Kajian mengenai hutan komunitas dan tenurial masyarakat Mentawai.",
+      "Mentawai Community Forest. Perusahaan memegang 14 hektare untuk setiap 1 hektare yang dipegang masyarakat. Kajian hutan komunitas dan tenurial di Mentawai.",
     status: "Available",
     image: "/learning-reports/mentawai-cover.png",
   },
 
   {
     slug: "pi-mel-smart-patrol-2026",
-    title: "Publikasi Hasil Pelatihan MEL dan SMART Patrol Mitra YPI 2026",
+    title:
+      "Sepuluh Mitra, Sepuluh Cara Mengelola Data: Apa yang Berubah dalam Lima Hari?",
     category: "Learning Publication",
     description:
-      "Publikasi hasil pelatihan MEL dan SMART Patrol Mitra YPI 2026 dalam format web portrait.",
+      "Publikasi Hasil Pelatihan MEL dan SMART Patrol Mitra YPI 2026. Monitoring, Evaluation and Learning (MEL) dan SMART Patrol bersama 10 mitra di Bogor, 27–31 Juli 2026.",
     status: "Available",
     image: "/learning-reports/pi-mel-smart-patrol-2026-cover.jpg",
   },

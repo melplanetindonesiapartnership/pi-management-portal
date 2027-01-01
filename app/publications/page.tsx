@@ -32,14 +32,14 @@ const publications: Publication[] = [
   {
     id: 5,
     title:
-      "BTOR PSHIP009: Logframe, Protokol Komunikasi, dan RTL bersama Yayasan Pionir dan Green of Borneo",
+      "Sebelum Turun ke Desa: Tiga Lembaga Menyatukan Rencana untuk Mangrove Kalimantan Utara",
     source: "YPI",
     partner: "",
     year: 2026,
     category: "Activity Report",
     topic: "Mangrove",
     description:
-      "Laporan kegiatan penyusunan logframe, protokol komunikasi, dan rencana tindak lanjut Tahun 1 Hibah Waverly Street Foundation di Tarakan, Kalimantan Utara, 4–5 November 2026.",
+      "BTOR PSHIP009: Logframe, Protokol Komunikasi, dan RTL bersama Yayasan Pionir dan Green of Borneo. Hibah Waverly Street Foundation, Tarakan, 4–5 November 2026.",
     url: "/learning/reports/btor-pship009",
     image: "/learning-reports/btor-pship009-cover.jpg",
   },
@@ -47,14 +47,14 @@ const publications: Publication[] = [
   {
     id: 1,
     title:
-      "Publikasi Hasil Pelatihan MEL dan SMART Patrol Mitra YPI 2026",
+      "Sepuluh Mitra, Sepuluh Cara Mengelola Data: Apa yang Berubah dalam Lima Hari?",
     source: "YPI",
     partner: "",
     year: 2026,
     category: "Learning Publication",
     topic: "MEL & SMART Patrol",
     description:
-      "Publikasi hasil pelatihan Monitoring, Evaluation and Learning (MEL) dan SMART Patrol bersama mitra YPI tahun 2026.",
+      "Publikasi Hasil Pelatihan MEL dan SMART Patrol Mitra YPI 2026. Monitoring, Evaluation and Learning (MEL) dan SMART Patrol bersama 10 mitra di Bogor, 27–31 Juli 2026.",
     url:
       "/learning/reports/pi-mel-smart-patrol-2026",
     image:
@@ -63,14 +63,15 @@ const publications: Publication[] = [
 
   {
     id: 2,
-    title: "Ilomata Forest Loss Impact",
+    title:
+      "26 Warga, 211 Kilometer Patroli: Apa yang Berubah di Hutan Ilomata?",
     source: "YPI",
     partner: "",
     year: 2026,
     category: "Impact Assessment",
     topic: "Forest Conservation",
     description:
-      "Publication documenting forest loss and conservation-related findings from the Ilomata assessment.",
+      "Ilomata Forest Loss Impact. Kajian dampak pendampingan JAPESDA terhadap tutupan hutan di Desa Ilomata, Gorontalo, 2018–2025.",
     url:
       "/learning/reports/ilomata-forest-loss-impact",
     image:
@@ -79,14 +80,15 @@ const publications: Publication[] = [
 
   {
     id: 3,
-    title: "Mentawai Community Forest",
+    title:
+      "14 Banding 1: Apa yang Terjadi pada Hutan Mentawai di Tangan Masyarakat?",
     source: "YPI",
     partner: "",
     year: 2026,
     category: "Impact Assessment",
     topic: "Community Forestry",
     description:
-      "Knowledge publication on community forest management and related learning in Mentawai.",
+      "Mentawai Community Forest. Perusahaan memegang 14 hektare untuk setiap 1 hektare yang dipegang masyarakat. Kajian hutan komunitas dan tenurial di Mentawai.",
     url:
       "/learning/reports/mentawai-community-forest",
     image:

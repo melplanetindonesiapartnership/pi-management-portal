@@ -15,38 +15,41 @@ type ReportConfig = {
 const reports: ReportConfig[] = [
   {
     slug: "ilomata-forest-loss-impact",
-    title: "Ilomata Forest Loss Impact",
+    title:
+      "26 Warga, 211 Kilometer Patroli: Apa yang Berubah di Hutan Ilomata?",
     category: "Impact Assessment",
     description:
-      "Kajian dampak pendampingan terhadap tutupan hutan di Desa Ilomata.",
+      "Ilomata Forest Loss Impact. Kajian dampak pendampingan JAPESDA terhadap tutupan hutan di Desa Ilomata, Gorontalo, 2018–2025.",
     htmlPath: "/learning-reports/ilomata-forest-loss-impact.html",
   },
 
   {
     slug: "mentawai-community-forest",
-    title: "Mentawai Community Forest",
+    title:
+      "14 Banding 1: Apa yang Terjadi pada Hutan Mentawai di Tangan Masyarakat?",
     category: "Impact Assessment",
     description:
-      "Kajian mengenai hutan komunitas dan tenurial masyarakat Mentawai.",
+      "Mentawai Community Forest. Perusahaan memegang 14 hektare untuk setiap 1 hektare yang dipegang masyarakat. Kajian hutan komunitas dan tenurial di Mentawai.",
     htmlPath: "/learning-reports/mentawai-community-forest.html",
   },
 
   {
     slug: "pi-mel-smart-patrol-2026",
-    title: "Publikasi Hasil Pelatihan MEL dan SMART Patrol Mitra YPI 2026",
+    title:
+      "Sepuluh Mitra, Sepuluh Cara Mengelola Data: Apa yang Berubah dalam Lima Hari?",
     category: "Learning Publication",
     description:
-      "Publikasi hasil pelatihan MEL dan SMART Patrol Mitra YPI 2026 dalam format web portrait.",
+      "Publikasi Hasil Pelatihan MEL dan SMART Patrol Mitra YPI 2026. Monitoring, Evaluation and Learning (MEL) dan SMART Patrol bersama 10 mitra di Bogor, 27–31 Juli 2026.",
     htmlPath: "/learning-reports/pi-mel-smart-patrol-2026.html",
   },
 
   {
     slug: "btor-pship009",
     title:
-      "BTOR PSHIP009: Logframe, Protokol Komunikasi, dan RTL YPI bersama Yayasan Pionir dan Green of Borneo",
+      "Sebelum Turun ke Desa: Tiga Lembaga Menyatukan Rencana untuk Mangrove Kalimantan Utara",
     category: "Activity Report",
     description:
-      "Laporan kegiatan penyusunan logframe, protokol komunikasi, dan rencana tindak lanjut Hibah Waverly Street Foundation di Tarakan, 4–5 November 2026.",
+      "BTOR PSHIP009: Logframe, Protokol Komunikasi, dan RTL bersama Yayasan Pionir dan Green of Borneo. Hibah Waverly Street Foundation, Tarakan, 4–5 November 2026.",
     htmlPath: "/learning-reports/btor-pship009.html",
   },
 ];
