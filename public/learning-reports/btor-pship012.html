@@ -138,9 +138,13 @@ footer.f{padding:18px 0;font-size:13px;color:var(--muted);text-align:center}
 .plan tbody th{color:var(--teal);width:22%}
 .plan td{width:26%}
 .plan .no{color:var(--muted)}
+.video{display:grid;grid-template-columns:1fr 400px;gap:40px;align-items:center}
+.video iframe{width:100%;height:730px;border:0;border-radius:14px;background:#fff}
+@media (max-width:480px){.video iframe{height:630px}}
+.video a{color:var(--burgundy);font-weight:600}
 .end a{color:#fff}
 a:focus-visible,.plan:focus-visible{outline:3px solid var(--burgundy);outline-offset:2px}
-@media (max-width:900px){.split{grid-template-columns:1fr;gap:20px}.split.flip .inset{order:0}}
+@media (max-width:900px){.video{grid-template-columns:minmax(0,400px);gap:20px}.split{grid-template-columns:1fr;gap:20px}.split.flip .inset{order:0}}
 </style>
 </head>
 <body>
@@ -169,6 +173,7 @@ a:focus-visible,.plan:focus-visible{outline:3px solid var(--burgundy);outline-of
     <a href="#rtl">Rencana tindak lanjut</a>
     <a href="#rekomendasi">Rekomendasi</a>
     <a href="#peserta">Peserta dan jadwal</a>
+    <a href="#video">Video</a>
   </div>
 </nav>
 
@@ -442,6 +447,18 @@ a:focus-visible,.plan:focus-visible{outline:3px solid var(--burgundy);outline-of
   <img src="btor-pship012/foto-perpisahan.jpg" alt="Tiga perempuan berpelukan saat perpisahan di rumah warga Kenyabur" loading="lazy">
   <figcaption>Perpisahan di Kenyabur, 25 November 2026</figcaption>
 </figure>
+
+<section class="s" id="video">
+  <div class="wrap video">
+    <div>
+      <p class="kicker">Video</p>
+      <h2>Kunjungan ini dari sudut pandang tuan rumah</h2>
+      <p>Pengurus PUMK Tabuh Gurung Abang mengunggah video ini di Instagram sebagai ucapan terima kasih kepada para tamu.</p>
+      <p><a href="https://www.instagram.com/reel/Dg3CrDBxCgl/" target="_blank" rel="noopener noreferrer">Buka di Instagram @pumktga_kenyabur</a></p>
+    </div>
+    <iframe src="https://www.instagram.com/reel/Dg3CrDBxCgl/embed/" title="Video Instagram PUMK Tabuh Gurung Abang tentang kunjungan ke Kenyabur" loading="lazy" scrolling="no" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+  </div>
+</section>
 
 <section class="end">
   <div class="wrap">
