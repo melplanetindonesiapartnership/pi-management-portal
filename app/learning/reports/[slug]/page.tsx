@@ -52,6 +52,16 @@ const reports: ReportConfig[] = [
       "BTOR PSHIP009: Logframe, Protokol Komunikasi, dan RTL bersama Yayasan Pionir dan Green of Borneo. Hibah Waverly Street Foundation, Tarakan, 4–5 November 2026.",
     htmlPath: "/learning-reports/btor-pship009.html",
   },
+
+  {
+    slug: "btor-pship012",
+    title:
+      "Dari 93 Menjadi 290 Anggota: Apa yang Dipelajari Huaulu dan Dayak Agabag di Kenyabur?",
+    category: "Activity Report",
+    description:
+      "BTOR PSHIP012: Kunjungan Pembelajaran Antar-Masyarakat dari wilayah kerja Yayasan Pionir dan Konservasi Kakatua Indonesia (KKI) ke Desa Kenyabur, Ketapang, 21–28 November 2026.",
+    htmlPath: "/learning-reports/btor-pship012.html",
+  },
 ];
 
 export default function LearningReportPage() {

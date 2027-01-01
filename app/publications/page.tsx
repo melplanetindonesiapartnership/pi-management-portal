@@ -30,6 +30,21 @@ type Publication = {
 
 const publications: Publication[] = [
   {
+    id: 6,
+    title:
+      "Dari 93 Menjadi 290 Anggota: Apa yang Dipelajari Huaulu dan Dayak Agabag di Kenyabur?",
+    source: "YPI",
+    partner: "",
+    year: 2026,
+    category: "Activity Report",
+    topic: "Community Governance",
+    description:
+      "BTOR PSHIP012: Kunjungan Pembelajaran Antar-Masyarakat dari wilayah kerja Yayasan Pionir dan Konservasi Kakatua Indonesia (KKI) ke Desa Kenyabur, Ketapang, 21–28 November 2026.",
+    url: "/learning/reports/btor-pship012",
+    image: "/learning-reports/btor-pship012-cover.jpg",
+  },
+
+  {
     id: 5,
     title:
       "Sebelum Turun ke Desa: Tiga Lembaga Menyatukan Rencana untuk Mangrove Kalimantan Utara",
